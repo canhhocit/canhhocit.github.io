@@ -14,11 +14,20 @@ export const Skills: React.FC = () => {
     'Additional Interests': Compass,
   }
 
+  const categorySubtitles: Record<string, string> = {
+    Backend: 'Server-side & APIs',
+    Frontend: 'UI & Web Applications',
+    'Database & Caching': 'Storage & Performance',
+    'Integrations & Cloud APIs': 'Third-party SDKs & Webhooks',
+    'Tools & Workflow': 'Version Control & DevOps',
+    'Additional Interests': 'Areas of Exploration',
+  }
+
   return (
-    <section id="skills" className="py-20 md:py-28 border-t border-neutral-200/60">
+    <section id="skills" className="py-20 md:py-24 border-t border-slate-200/70 bg-[#fafafa]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <SectionHeading
-          eyebrow="03 / CAPABILITIES"
+          eyebrow="04 / CAPABILITIES"
           title="Technical Skills"
           description="Programming languages, specialized stacks, and cloud services I actively work with and explore."
         />
@@ -28,33 +37,33 @@ export const Skills: React.FC = () => {
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-8 p-6 sm:p-7 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs"
+          transition={{ duration: 0.45 }}
+          className="mb-6 p-6 sm:p-7 rounded-2xl bg-white border border-slate-200/90 shadow-2xs"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-neutral-100">
-            <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-lg bg-blue-50 text-blue-600">
-                <Code2 size={19} />
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+                <Code2 size={18} />
               </div>
               <div>
-                <h3 className="text-base font-bold text-neutral-900">
+                <h3 className="text-base font-bold text-slate-900">
                   Programming Languages
                 </h3>
-                <p className="text-xs text-neutral-500 font-medium">
+                <p className="text-xs text-slate-500">
                   Primary engineering languages and multi-platform foundations
                 </p>
               </div>
             </div>
 
             {/* Legend */}
-            <div className="flex items-center gap-3 text-xs">
+            <div className="flex items-center gap-4 text-xs">
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-blue-600" />
-                <span className="text-neutral-700 font-medium">Core</span>
+                <span className="text-slate-700 font-medium">Core</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-neutral-400" />
-                <span className="text-neutral-500 font-medium">Familiar</span>
+                <span className="h-2 w-2 rounded-full bg-slate-400" />
+                <span className="text-slate-500 font-medium">Familiar</span>
               </div>
             </div>
           </div>
@@ -66,28 +75,28 @@ export const Skills: React.FC = () => {
               return (
                 <motion.div
                   key={lang.name}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: idx * 0.05 }}
+                  transition={{ duration: 0.3, delay: idx * 0.04 }}
                   className={`p-3.5 rounded-xl border flex flex-col justify-between transition-all duration-200 ${
                     isCore
-                      ? 'bg-blue-50/40 border-blue-200/80 hover:bg-blue-50/70 hover:border-blue-300 shadow-2xs'
-                      : 'bg-neutral-50/70 border-neutral-200/70 hover:bg-neutral-100/60 hover:border-neutral-300'
+                      ? 'bg-blue-50/40 border-blue-200/80 hover:bg-blue-50/70 hover:border-blue-300'
+                      : 'bg-slate-50/70 border-slate-200/80 hover:bg-slate-100/70 hover:border-slate-300'
                   }`}
                 >
-                  <span className="text-sm font-semibold text-neutral-900 mb-2">
+                  <span className="text-sm font-bold text-slate-900 mb-2">
                     {lang.name}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
-                        isCore ? 'bg-blue-600' : 'bg-neutral-400'
+                        isCore ? 'bg-blue-600' : 'bg-slate-400'
                       }`}
                     />
                     <span
-                      className={`text-[11px] font-medium tracking-tight ${
-                        isCore ? 'text-blue-700 font-semibold' : 'text-neutral-500'
+                      className={`text-[11px] font-mono ${
+                        isCore ? 'text-blue-700 font-semibold' : 'text-slate-500'
                       }`}
                     >
                       {lang.level}
@@ -99,71 +108,54 @@ export const Skills: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Categories Grid */}
+        {/* Uniform Categories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {SKILL_CATEGORIES.map((category, catIndex) => {
             const Icon = categoryIcons[category.name] || Wrench
-            const isInterests = category.name === 'Additional Interests'
-            const isIntegrations = category.name === 'Integrations & Cloud APIs'
+            const subtitle = categorySubtitles[category.name] || 'Core practical toolkit'
 
             return (
               <motion.div
                 key={category.name}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, delay: catIndex * 0.07 }}
-                className={`p-6 rounded-xl bg-white border transition-all duration-200 shadow-2xs hover:shadow-sm ${
-                  isInterests
-                    ? 'border-blue-100/90 bg-gradient-to-b from-blue-50/20 to-white'
-                    : isIntegrations
-                    ? 'border-emerald-100/90 hover:border-neutral-300'
-                    : 'border-neutral-200/90 hover:border-neutral-300'
-                }`}
+                transition={{ duration: 0.4, delay: catIndex * 0.05 }}
+                className="p-6 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-200/80 transition-all duration-200 shadow-2xs hover:shadow-sm flex flex-col justify-between h-full"
               >
-                {/* Category Header */}
-                <div className="flex items-center gap-2.5 mb-4">
-                  <div
-                    className={`p-2 rounded-lg ${
-                      isInterests
-                        ? 'bg-blue-100/80 text-blue-700'
-                        : isIntegrations
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'bg-neutral-100 text-neutral-700'
-                    }`}
-                  >
-                    <Icon size={17} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-neutral-900">
-                      {category.name}
-                    </h3>
-                    <span className="text-[11px] text-neutral-400 font-medium">
-                      {isInterests
-                        ? 'Current areas of exploration'
-                        : isIntegrations
-                        ? 'Third-party SDKs & Webhooks'
-                        : 'Core practical toolkit'}
-                    </span>
-                  </div>
-                </div>
+                <div>
+                  {/* Category Header */}
+                  <div className="flex items-center justify-between gap-2 mb-4 pb-3.5 border-b border-slate-100">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-700">
+                        <Icon size={16} />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-bold text-slate-900">
+                          {category.name}
+                        </h3>
+                        <span className="text-[11px] text-slate-500 block">
+                          {subtitle}
+                        </span>
+                      </div>
+                    </div>
 
-                {/* Skill Pills */}
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className={`inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                        isInterests
-                          ? 'bg-blue-50/80 text-blue-800 border border-blue-200/60 hover:bg-blue-100/70'
-                          : isIntegrations
-                          ? 'bg-neutral-50 text-neutral-800 border border-neutral-200/80 hover:bg-emerald-50/60 hover:border-emerald-200'
-                          : 'bg-neutral-50 text-neutral-800 border border-neutral-200/80 hover:bg-neutral-100 hover:border-neutral-300'
-                      }`}
-                    >
-                      {skill}
+                    <span className="text-[11px] font-mono text-slate-400">
+                      {category.skills.length}
                     </span>
-                  ))}
+                  </div>
+
+                  {/* Skills Pills */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {category.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="text-xs px-2.5 py-1 rounded-lg font-medium bg-slate-50/90 border border-slate-200/80 text-slate-700"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             )

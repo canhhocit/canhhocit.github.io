@@ -72,8 +72,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#fafaf9]/90 backdrop-blur-md border-b border-neutral-200/80 shadow-2xs py-3.5'
-          : 'bg-transparent py-5'
+          ? 'bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-2xs py-3'
+          : 'bg-transparent py-4'
       }`}
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between">
@@ -84,21 +84,21 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
           className="group flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-4 rounded-lg"
           aria-label="Pham Huu Canh - Return to top"
         >
-          <div className="w-9 h-9 rounded-lg bg-neutral-900 text-white flex items-center justify-center font-bold text-sm tracking-tight transition-transform duration-200 group-hover:scale-105 group-hover:bg-blue-600 shadow-xs">
+          <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight transition-transform duration-200 group-hover:scale-105 group-hover:bg-blue-600 shadow-xs">
             {PERSONAL_INFO.initials}
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-tight text-neutral-900 leading-tight">
+            <span className="text-sm font-bold tracking-tight text-slate-900 leading-tight">
               {PERSONAL_INFO.name}
             </span>
-            <span className="text-[11px] text-neutral-500 font-medium">
+            <span className="text-[11px] text-slate-500 font-medium">
               {PERSONAL_INFO.title}
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-white/70 backdrop-blur-xs border border-neutral-200/70 rounded-full px-3 py-1 shadow-2xs">
+        <nav className="hidden md:flex items-center gap-1 bg-white/85 backdrop-blur-sm border border-slate-200/80 rounded-full px-2.5 py-1 shadow-2xs">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id
             return (
@@ -126,13 +126,13 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
         </nav>
 
         {/* Desktop Action Buttons */}
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="hidden md:flex items-center gap-2">
           {onOpenTerminal && (
             <button
               type="button"
               onClick={onOpenTerminal}
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-neutral-700 hover:text-neutral-900 px-2.5 py-1.5 rounded-lg border border-neutral-200 bg-white/80 hover:bg-neutral-100 transition-all shadow-2xs cursor-pointer"
-              title="Mở Terminal tương tác (Ctrl+K)"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-slate-700 hover:text-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white/90 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
+              title="Open interactive console (Ctrl+K)"
             >
               <Terminal size={13} className="text-emerald-600" />
               <span>Console</span>
@@ -143,11 +143,11 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
             <button
               type="button"
               onClick={onOpenSupport}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200/90 border border-amber-300/70 px-3 py-1.5 rounded-lg transition-all shadow-2xs cursor-pointer group"
-              title="Tiếp tế năng lượng cho dev"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200/90 px-2.5 py-1.5 rounded-lg transition-all shadow-2xs cursor-pointer group"
+              title="Buy me a coffee"
             >
-              <Coffee size={14} className="text-amber-700 transition-transform group-hover:rotate-12" />
-              <span>Nuôi Tôi ☕</span>
+              <Coffee size={13} className="text-amber-600 transition-transform group-hover:rotate-12" />
+              <span>Coffee</span>
             </button>
           )}
 
@@ -155,10 +155,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
             href={PERSONAL_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 hover:text-blue-600 px-3 py-1.5 rounded-lg border border-neutral-200 bg-white/80 hover:border-neutral-300 transition-all duration-200 shadow-2xs focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-blue-600 px-3 py-1.5 rounded-lg border border-slate-200 bg-white/90 hover:border-slate-300 transition-all duration-200 shadow-2xs focus-visible:outline-2 focus-visible:outline-blue-600"
           >
             <span>GitHub</span>
-            <ArrowUpRight size={13} className="text-neutral-400" />
+            <ArrowUpRight size={13} className="text-slate-400" />
           </a>
         </div>
 
@@ -203,7 +203,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
                 )
               })}
             </nav>
-            <div className="pt-3 mt-3 border-t border-neutral-200/80 grid grid-cols-2 gap-2 px-1">
+            <div className="pt-3 mt-3 border-t border-slate-200/80 grid grid-cols-2 gap-2 px-1">
               {onOpenSupport && (
                 <button
                   type="button"
@@ -211,10 +211,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
                     setMobileMenuOpen(false)
                     onOpenSupport()
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs border border-amber-300"
+                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-amber-50 text-amber-900 font-semibold text-xs border border-amber-200"
                 >
-                  <Coffee size={14} className="text-amber-700" />
-                  <span>Nuôi Tôi ☕</span>
+                  <Coffee size={14} className="text-amber-600" />
+                  <span>Buy Me a Coffee</span>
                 </button>
               )}
               {onOpenTerminal && (
@@ -224,10 +224,10 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
                     setMobileMenuOpen(false)
                     onOpenTerminal()
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-neutral-900 text-white font-mono text-xs"
+                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-slate-900 text-white font-mono text-xs"
                 >
                   <Terminal size={14} className="text-emerald-400" />
-                  <span>Terminal</span>
+                  <span>Console</span>
                 </button>
               )}
             </div>

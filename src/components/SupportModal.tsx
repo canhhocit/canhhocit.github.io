@@ -75,7 +75,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                 type="button"
                 onClick={onClose}
                 className="w-8 h-8 rounded-lg text-neutral-400 hover:text-neutral-700 hover:bg-neutral-200/60 flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Đóng cửa sổ"
+                aria-label="Close modal"
               >
                 <X size={18} />
               </button>
@@ -88,10 +88,10 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                 <div className="flex items-center gap-2.5">
                   <BatteryCharging className="text-amber-600 animate-pulse" size={20} />
                   <div>
-                    <span className="text-xs font-semibold text-neutral-800">Mức pin Caffeine hiện tại: </span>
+                    <span className="text-xs font-semibold text-neutral-800">Current Caffeine Level: </span>
                     <span className="text-xs font-bold text-amber-700">{caffeineLevel}%</span>
                     <p className="text-[11px] text-neutral-600">
-                      {caffeineLevel < 80 ? '⚡ Đang thiếu caffeine để debug xuyên đêm' : '🔥 Đầy pin, sẵn sàng gõ 1.000 dòng code!'}
+                      {caffeineLevel < 80 ? '⚡ Running low on caffeine for late-night debugging' : '🔥 Fully charged and ready to ship clean code!'}
                     </p>
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
               {/* Tiers Grid */}
               <div>
                 <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-2.5">
-                  1. Chọn gói tiếp tế năng lượng:
+                  1. Choose a fuel tier:
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   {SUPPORT_DATA.tiers.map((tier) => {
@@ -161,24 +161,24 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                     />
                   </div>
                   <span className="text-[11px] text-neutral-500 mt-1.5 text-center">
-                    Quét nhanh qua mọi app ngân hàng / VietQR
+                    Scan with any Vietnamese banking app / VietQR
                   </span>
                 </div>
 
                 {/* Account details */}
                 <div className="sm:col-span-7 space-y-3.5">
                   <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider">
-                    2. Hoặc chuyển khoản thủ công:
+                    2. Or transfer manually:
                   </label>
 
                   {/* Bank info box */}
                   <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 text-xs space-y-2">
                     <div className="flex justify-between items-center text-neutral-600">
-                      <span>Ngân hàng:</span>
+                      <span>Bank:</span>
                       <span className="font-semibold text-neutral-900">{SUPPORT_DATA.bankName}</span>
                     </div>
                     <div className="flex justify-between items-center text-neutral-600">
-                      <span>Chủ tài khoản:</span>
+                      <span>Account Holder:</span>
                       <span className="font-semibold text-neutral-900">{SUPPORT_DATA.accountHolder}</span>
                     </div>
                   </div>
@@ -186,7 +186,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                   {/* Copy Account number */}
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-50 border border-neutral-200">
                     <div className="text-xs">
-                      <span className="text-neutral-500 block text-[11px]">Số tài khoản / Mã Napas:</span>
+                      <span className="text-neutral-500 block text-[11px]">Account Number / Napas:</span>
                       <span className="font-mono font-bold text-neutral-900">{SUPPORT_DATA.accountNumber}</span>
                     </div>
                     <button
@@ -197,12 +197,12 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                       {copiedType === 'account' ? (
                         <>
                           <Check size={14} className="text-emerald-600" />
-                          <span className="text-emerald-600">Đã copy</span>
+                          <span className="text-emerald-600">Copied</span>
                         </>
                       ) : (
                         <>
                           <Copy size={14} />
-                          <span>Sao chép</span>
+                          <span>Copy</span>
                         </>
                       )}
                     </button>
@@ -211,7 +211,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                   {/* Copy Transfer Syntax */}
                   <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-50 border border-neutral-200">
                     <div className="text-xs">
-                      <span className="text-neutral-500 block text-[11px]">Nội dung chuyển khoản gợi ý:</span>
+                      <span className="text-neutral-500 block text-[11px]">Suggested Transfer Note:</span>
                       <span className="font-mono font-bold text-amber-700">{transferSyntax}</span>
                     </div>
                     <button
@@ -222,12 +222,12 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                       {copiedType === 'syntax' ? (
                         <>
                           <Check size={14} className="text-emerald-600" />
-                          <span className="text-emerald-600">Đã copy</span>
+                          <span className="text-emerald-600">Copied</span>
                         </>
                       ) : (
                         <>
                           <Copy size={14} />
-                          <span>Sao chép</span>
+                          <span>Copy</span>
                         </>
                       )}
                     </button>
@@ -239,7 +239,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                       animate={{ opacity: 1, y: 0 }}
                       className="p-2 text-center text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg font-medium"
                     >
-                      🎉 Cảm ơn bạn rất nhiều vì đã tiếp thêm năng lượng cho dev!
+                      🎉 Thank you so much for fueling my engineering journey!
                     </motion.div>
                   )}
                 </div>
@@ -249,14 +249,14 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
             {/* Footer */}
             <div className="px-6 py-3 border-t border-neutral-100 bg-[#fafaf9] flex items-center justify-between">
               <span className="text-xs text-neutral-500 flex items-center gap-1">
-                From Hanoi with ☕ and Clean Code
+                Built with ☕ and Clean Code
               </span>
               <button
                 type="button"
                 onClick={onClose}
                 className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 text-white hover:bg-neutral-800 transition-colors cursor-pointer"
               >
-                <span>Xong</span>
+                <span>Done</span>
                 <ArrowRight size={14} />
               </button>
             </div>

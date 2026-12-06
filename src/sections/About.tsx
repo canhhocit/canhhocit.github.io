@@ -8,7 +8,7 @@ export const About: React.FC = () => {
   const icons = [Layers, Server, Sparkles]
 
   return (
-    <section id="about" className="py-20 md:py-28 border-t border-neutral-200/60">
+    <section id="about" className="py-20 md:py-24 border-t border-slate-200/70 bg-white">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <SectionHeading
           eyebrow="01 / OVERVIEW"
@@ -20,10 +20,10 @@ export const About: React.FC = () => {
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="mb-14 max-w-3xl"
+          transition={{ duration: 0.45 }}
+          className="mb-10 max-w-3xl"
         >
-          <p className="text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
             {ABOUT_DATA.bio}
           </p>
         </motion.div>
@@ -35,20 +35,20 @@ export const About: React.FC = () => {
             return (
               <motion.div
                 key={area.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
-                className="group p-6 rounded-xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm hover:border-neutral-300 transition-all duration-200 flex flex-col justify-between"
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="group p-6 rounded-2xl bg-[#fafafa] border border-slate-200/80 shadow-2xs hover:bg-white hover:shadow-sm hover:border-blue-200/80 transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-lg bg-neutral-100 text-neutral-800 flex items-center justify-center mb-5 group-hover:bg-blue-50 group-hover:text-blue-600 transition-colors">
-                    <Icon size={20} />
+                  <div className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 text-slate-700 flex items-center justify-center mb-5 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:border-blue-200 transition-colors shadow-2xs">
+                    <Icon size={19} />
                   </div>
-                  <h3 className="text-base font-semibold text-neutral-900 mb-2">
+                  <h3 className="text-base font-bold text-slate-900 mb-2">
                     {area.title}
                   </h3>
-                  <p className="text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-sm text-slate-600 leading-relaxed">
                     {area.description}
                   </p>
                 </div>

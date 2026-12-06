@@ -41,7 +41,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenSupport }) => {
     },
     {
       title: 'LinkedIn',
-      value: 'Cảnh Phạm',
+      value: 'Pham Huu Canh',
       href: CONTACT_DATA.linkedin,
       icon: LinkedinIcon,
       isExternal: true,
@@ -50,38 +50,38 @@ export const Contact: React.FC<ContactProps> = ({ onOpenSupport }) => {
   ]
 
   return (
-    <section id="contact" className="py-20 md:py-28 border-t border-neutral-200/60">
+    <section id="contact" className="py-20 md:py-24 border-t border-slate-200/70 bg-[#fafafa]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <SectionHeading
-          eyebrow="05 / GET IN TOUCH"
+          eyebrow="06 / GET IN TOUCH"
           title={CONTACT_DATA.heading}
           description={CONTACT_DATA.text}
         />
 
         {/* Contact Methods Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {channels.map((ch, index) => {
             const Icon = ch.icon
 
             return (
               <motion.div
                 key={ch.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
-                className="p-6 rounded-xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm hover:border-neutral-300 transition-all duration-200 flex flex-col justify-between"
+                transition={{ duration: 0.4, delay: index * 0.08 }}
+                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-sm hover:border-blue-200/80 transition-all duration-200 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-neutral-100 text-neutral-800 flex items-center justify-center">
-                      <Icon size={19} />
+                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/80 text-slate-800 flex items-center justify-center">
+                      <Icon size={18} />
                     </div>
                     {ch.title === 'Email' && (
                       <button
                         type="button"
                         onClick={copyEmail}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
                         title="Copy email address"
                         aria-label="Copy email address"
                       >
@@ -100,20 +100,20 @@ export const Contact: React.FC<ContactProps> = ({ onOpenSupport }) => {
                     )}
                   </div>
 
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-1">
+                  <h3 className="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1">
                     {ch.title}
                   </h3>
-                  <p className="text-sm sm:text-base font-semibold text-neutral-900 truncate">
+                  <p className="text-sm sm:text-base font-bold text-slate-900 truncate">
                     {ch.value}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-neutral-100">
+                <div className="mt-6 pt-4 border-t border-slate-100">
                   <a
                     href={ch.href}
                     target={ch.isExternal ? '_blank' : undefined}
                     rel={ch.isExternal ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 hover:text-blue-700 transition-colors group"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors group"
                   >
                     <span>{ch.action}</span>
                     <ArrowUpRight
@@ -127,69 +127,42 @@ export const Contact: React.FC<ContactProps> = ({ onOpenSupport }) => {
           })}
         </div>
 
-        {/* Nuoi Toi / Caffeine Support Banner */}
-        {onOpenSupport && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.5 }}
-            className="mb-8 p-6 sm:p-7 rounded-2xl bg-amber-50/80 border border-amber-200/90 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-2xs"
-          >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
-                <Coffee size={24} />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h4 className="text-base font-bold text-neutral-900">
-                    Dự án &quot;Nuôi Tôi&quot; (Buy Me A Coffee) ☕
-                  </h4>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-900">
-                    VietQR / MBBank
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-neutral-600 mt-0.5">
-                  Ủng hộ một ly cà phê cóc hoặc trà sữa để dev tiếp thêm năng lượng fix bug và duy trì mã nguồn mở!
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={onOpenSupport}
-              className="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-bold text-xs transition-colors shadow-xs cursor-pointer"
-            >
-              <Coffee size={14} className="text-amber-400" />
-              <span>Tiếp tế Caffeine</span>
-            </button>
-          </motion.div>
-        )}
-
-        {/* Minimal Direct Email Banner */}
+        {/* Direct Email + Optional Coffee Support */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5 }}
-          className="rounded-2xl bg-gradient-to-r from-neutral-900 to-neutral-800 text-white p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md"
+          transition={{ duration: 0.45 }}
+          className="rounded-2xl bg-slate-900 text-white p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md"
         >
           <div>
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">
-              Have a conversation or inquiry?
+              Have a project or opportunity in mind?
             </h3>
-            <p className="text-sm text-neutral-300 max-w-lg">
-              Feel free to reach out directly via email. I will respond as promptly as possible.
+            <p className="text-sm text-slate-300 max-w-lg leading-relaxed">
+              Feel free to reach out directly via email. I&apos;m open to software engineering opportunities, technical discussions, and collaborations.
             </p>
           </div>
 
-          <a
-            href={`mailto:${CONTACT_DATA.email}`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-neutral-900 hover:bg-neutral-100 font-semibold text-sm transition-all duration-200 shrink-0 shadow-xs focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-          >
-            <Mail size={16} />
-            <span>Say Hello</span>
-          </a>
+          <div className="flex flex-wrap items-center gap-3 shrink-0 w-full md:w-auto">
+            {onOpenSupport && (
+              <button
+                type="button"
+                onClick={onOpenSupport}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold text-xs transition-colors cursor-pointer"
+              >
+                <Coffee size={15} className="text-amber-400" />
+                <span>Buy Me a Coffee</span>
+              </button>
+            )}
+            <a
+              href={`mailto:${CONTACT_DATA.email}`}
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-blue-50 font-semibold text-sm transition-all duration-200 shadow-xs focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            >
+              <Mail size={16} />
+              <span>Say Hello</span>
+            </a>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -25,7 +25,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
             🚀 Welcome to Canh's Interactive Engineering Console [Version 2.4.0]
           </p>
           <p className="text-xs text-neutral-400">
-            Gõ <span className="text-amber-300 font-mono">help</span> để xem các lệnh hoặc <span className="text-amber-300 font-mono">nuoi-toi</span> để tiếp tế cà phê cho dev!
+            Type <span className="text-amber-300 font-mono">help</span> to view available commands or <span className="text-amber-300 font-mono">coffee</span> to support the dev.
           </p>
         </div>
       ),
@@ -53,14 +53,14 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       case 'help':
         output = (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-neutral-300 py-1 font-mono">
-            <div><span className="text-emerald-400 font-bold">projects</span> : Danh sách dự án nổi bật</div>
-            <div><span className="text-emerald-400 font-bold">skills</span> : Kỹ năng & Tech Stack</div>
-            <div><span className="text-emerald-400 font-bold">nuoi-toi</span> : Mở popup Tiếp tế Cà phê (CaaS)</div>
-            <div><span className="text-emerald-400 font-bold">about</span> : Tóm tắt thông tin & học vấn</div>
-            <div><span className="text-emerald-400 font-bold">contact</span> : Kênh liên hệ trực tiếp</div>
-            <div><span className="text-emerald-400 font-bold">sudo hire-canh</span> : Gửi đề nghị phỏng vấn</div>
-            <div><span className="text-emerald-400 font-bold">clear</span> : Xóa màn hình console</div>
-            <div><span className="text-emerald-400 font-bold">exit</span> : Đóng terminal</div>
+            <div><span className="text-emerald-400 font-bold">projects</span> : Featured projects list</div>
+            <div><span className="text-emerald-400 font-bold">skills</span> : Technical skills &amp; stack</div>
+            <div><span className="text-emerald-400 font-bold">coffee</span> : Open Buy Me a Coffee modal</div>
+            <div><span className="text-emerald-400 font-bold">about</span> : Summary &amp; education</div>
+            <div><span className="text-emerald-400 font-bold">contact</span> : Direct contact channels</div>
+            <div><span className="text-emerald-400 font-bold">sudo hire-canh</span> : Send an interview invite</div>
+            <div><span className="text-emerald-400 font-bold">clear</span> : Clear console output</div>
+            <div><span className="text-emerald-400 font-bold">exit</span> : Close terminal</div>
           </div>
         )
         break
@@ -103,7 +103,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       case 'donate':
         output = (
           <div className="p-2 rounded bg-amber-950/40 border border-amber-600/40 text-amber-300 text-xs my-1">
-            ☕ Kích hoạt giao thức Caffeine Dependency Injection... Đang mở QR code!
+            ☕ Activating Caffeine Dependency Injection protocol... Opening VietQR modal!
           </div>
         )
         setTimeout(() => onOpenSupport(), 300)
@@ -113,9 +113,9 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
         output = (
           <div className="text-xs text-neutral-300 space-y-1 py-1">
             <p className="font-bold text-white">{PERSONAL_INFO.name} — {PERSONAL_INFO.title}</p>
-            <p>🎓 Sinh viên năm cuối Công nghệ Thông tin (tốt nghiệp 2027)</p>
-            <p>💼 Hiện tại: {PERSONAL_INFO.currentRole} tại {PERSONAL_INFO.company}</p>
-            <p>🎯 Mục tiêu: Trở thành Kỹ sư phần mềm chuyên sâu Java Backend & Microservices</p>
+            <p>🎓 Final-year IT Student (Class of 2027)</p>
+            <p>💼 Current: {PERSONAL_INFO.currentRole} at {PERSONAL_INFO.company}</p>
+            <p>🎯 Focus: Java Backend, Microservices &amp; Modern Full-Stack Systems</p>
           </div>
         )
         break
@@ -134,7 +134,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       case 'hire':
         output = (
           <div className="p-2 rounded bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 text-xs font-mono my-1">
-            🚀 Root permission granted! Quyết định sáng suốt! Đang mở ứng dụng mail để liên hệ Cảnh...
+            🚀 Root permission granted! Opening your mail client to reach Canh...
           </div>
         )
         setTimeout(() => {
@@ -158,7 +158,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       default:
         output = (
           <p className="text-xs text-red-400 font-mono">
-            Lệnh không hợp lệ: &apos;{trimmed}&apos;. Gõ <span className="text-amber-300 underline cursor-pointer" onClick={() => handleCommand('help')}>help</span> để xem các lệnh khả dụng.
+            Command not found: &apos;{trimmed}&apos;. Type <span className="text-amber-300 underline cursor-pointer" onClick={() => handleCommand('help')}>help</span> to list available commands.
           </p>
         )
         break
@@ -229,7 +229,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
                   type="button"
                   onClick={() => setIsMaximized(!isMaximized)}
                   className="p-1 hover:text-white transition-colors"
-                  aria-label="Phóng to"
+                  aria-label="Toggle maximize"
                 >
                   {isMaximized ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
                 </button>
@@ -237,7 +237,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
                   type="button"
                   onClick={onClose}
                   className="p-1 hover:text-white transition-colors"
-                  aria-label="Đóng"
+                  aria-label="Close terminal"
                 >
                   <X size={15} />
                 </button>
@@ -271,13 +271,13 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Gõ 'help', 'projects' hoặc 'nuoi-toi'..."
+                placeholder="Type 'help', 'projects', or 'coffee'..."
                 className="flex-1 bg-transparent text-xs text-neutral-100 placeholder-neutral-500 outline-none font-mono"
               />
               <button
                 type="submit"
                 className="text-neutral-500 hover:text-emerald-400 transition-colors p-1"
-                aria-label="Gửi lệnh"
+                aria-label="Run command"
               >
                 <CornerDownLeft size={14} />
               </button>
