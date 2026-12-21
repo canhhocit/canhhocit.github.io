@@ -11,6 +11,7 @@ import { Contact } from './sections/Contact'
 import { SupportModal } from './components/SupportModal'
 import { DevTerminal } from './components/DevTerminal'
 import { MiniGameModal } from './components/MiniGameModal'
+import { BotCompanion } from './components/BotCompanion'
 import { Coffee, Terminal as TerminalIcon, Gamepad2 } from 'lucide-react'
 
 export default function App() {
@@ -87,6 +88,12 @@ export default function App() {
 
       {/* Global Footer */}
       <Footer />
+
+      {/* Interactive Robotics Companion (Bottom Left on Desktop) */}
+      <BotCompanion
+        activeSection={activeSection}
+        onOpenTerminal={() => setIsTerminalOpen(true)}
+      />
 
       {/* Floating Action Bar (Bottom Right) */}
       <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">

@@ -60,6 +60,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
             <div><span className="text-emerald-400 font-bold">skills</span> : Technical skills &amp; stack</div>
             <div><span className="text-emerald-400 font-bold">git log</span> : Recent commit history</div>
             <div><span className="text-emerald-400 font-bold">game</span> : Launch Bug Hunter mini-game</div>
+            <div><span className="text-emerald-400 font-bold">robot</span> : Inspect C-BOT telemetry</div>
             <div><span className="text-emerald-400 font-bold">coffee</span> : Open Buy Me a Coffee modal</div>
             <div><span className="text-emerald-400 font-bold">about</span> : Summary &amp; education</div>
             <div><span className="text-emerald-400 font-bold">contact</span> : Direct contact channels</div>
@@ -178,6 +179,17 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
         if (onOpenGame) {
           setTimeout(() => onOpenGame(), 250)
         }
+        break
+
+      case 'robot':
+      case 'bot':
+        output = (
+          <pre className="text-[11px] leading-snug text-cyan-300 font-mono py-1">
+{`   [o_o]  C-BOT v2.4 :: AUTONOMOUS PORTFOLIO UNIT
+   /| |\\  ACTUATORS: Spring Boot 3 + React 19
+    / \\   LIDAR: Nominal | DEPLOY: GitHub Pages`}
+          </pre>
+        )
         break
 
       case 'clear':

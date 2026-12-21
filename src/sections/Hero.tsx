@@ -174,6 +174,11 @@ export const Hero: React.FC<HeroProps> = () => {
                     className="w-full h-full object-cover object-top filter contrast-[1.03] transition-transform duration-500 group-hover:scale-[1.03]"
                   />
 
+                  {/* Subtle precision vision-system corner brackets */}
+                  <span className="pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-white/60 rounded-tl-xs" />
+                  <span className="pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-white/60 rounded-bl-xs" />
+                  <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-white/60 rounded-br-xs" />
+
                   {/* Subtle top-right live status pill */}
                   <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-white flex items-center gap-1.5 shadow-xs">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
