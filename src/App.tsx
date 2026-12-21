@@ -10,12 +10,14 @@ import { CareerFocus } from './sections/CareerFocus'
 import { Contact } from './sections/Contact'
 import { SupportModal } from './components/SupportModal'
 import { DevTerminal } from './components/DevTerminal'
-import { Coffee, Terminal as TerminalIcon } from 'lucide-react'
+import { MiniGameModal } from './components/MiniGameModal'
+import { Coffee, Terminal as TerminalIcon, Gamepad2 } from 'lucide-react'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero')
   const [isSupportOpen, setIsSupportOpen] = useState(false)
   const [isTerminalOpen, setIsTerminalOpen] = useState(false)
+  const [isGameOpen, setIsGameOpen] = useState(false)
 
   // Scroll spy
   useEffect(() => {
@@ -88,6 +90,17 @@ export default function App() {
 
       {/* Floating Action Bar (Bottom Right) */}
       <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+        {/* Mini-Game Button */}
+        <button
+          type="button"
+          onClick={() => setIsGameOpen(true)}
+          className="w-10 h-10 rounded-full bg-white/95 backdrop-blur-md text-slate-700 border border-slate-200/90 hover:text-blue-600 hover:border-blue-300 shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105 cursor-pointer"
+          title="Play Bug Hunter Mini-Game"
+          aria-label="Play Bug Hunter Mini-Game"
+        >
+          <Gamepad2 size={17} />
+        </button>
+
         {/* Terminal Button */}
         <button
           type="button"
@@ -121,7 +134,12 @@ export default function App() {
           setIsTerminalOpen(false)
           setIsSupportOpen(true)
         }}
+        onOpenGame={() => {
+          setIsTerminalOpen(false)
+          setIsGameOpen(true)
+        }}
       />
+      <MiniGameModal isOpen={isGameOpen} onClose={() => setIsGameOpen(false)} />
     </div>
   )
 }

@@ -2,11 +2,13 @@ import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react'
 import { PROJECTS_DATA, SKILL_CATEGORIES, PERSONAL_INFO } from '../data/portfolio'
+import { useGitCommits, formatRelativeTime } from '../hooks/useGitCommits'
 
 interface DevTerminalProps {
   isOpen: boolean
   onClose: () => void
   onOpenSupport: () => void
+  onOpenGame?: () => void
 }
 
 interface CommandHistory {
@@ -14,7 +16,8 @@ interface CommandHistory {
   output: React.ReactNode
 }
 
-export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpenSupport }) => {
+export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpenSupport, onOpenGame }) => {
+  const { commits } = useGitCommits()
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<CommandHistory[]>([
     {
@@ -55,6 +58,8 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs text-neutral-300 py-1 font-mono">
             <div><span className="text-emerald-400 font-bold">projects</span> : Featured projects list</div>
             <div><span className="text-emerald-400 font-bold">skills</span> : Technical skills &amp; stack</div>
+            <div><span className="text-emerald-400 font-bold">git log</span> : Recent commit history</div>
+            <div><span className="text-emerald-400 font-bold">game</span> : Launch Bug Hunter mini-game</div>
             <div><span className="text-emerald-400 font-bold">coffee</span> : Open Buy Me a Coffee modal</div>
             <div><span className="text-emerald-400 font-bold">about</span> : Summary &amp; education</div>
             <div><span className="text-emerald-400 font-bold">contact</span> : Direct contact channels</div>
@@ -140,6 +145,39 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
         setTimeout(() => {
           window.location.href = `mailto:${PERSONAL_INFO.email}?subject=Job%20Opportunity%20for%20Pham%20Huu%20Canh`
         }, 1000)
+        break
+
+      case 'git log':
+      case 'commits':
+        output = (
+          <div className="space-y-1.5 text-xs py-1 font-mono">
+            {commits.length > 0 ? (
+              commits.map((c) => (
+                <div key={c.sha} className="flex items-start gap-2">
+                  <span className="text-amber-300 shrink-0">{c.shortSha}</span>
+                  <span className="text-neutral-200 flex-1">{c.message}</span>
+                  {c.date && (
+                    <span className="text-neutral-500 shrink-0">{formatRelativeTime(c.date)}</span>
+                  )}
+                </div>
+              ))
+            ) : (
+              <p className="text-neutral-400">No commit history available.</p>
+            )}
+          </div>
+        )
+        break
+
+      case 'game':
+      case 'snake':
+        output = (
+          <div className="p-2 rounded bg-blue-950/50 border border-blue-500/40 text-blue-300 text-xs my-1">
+            🎮 Launching Bug Hunter mini-game...
+          </div>
+        )
+        if (onOpenGame) {
+          setTimeout(() => onOpenGame(), 250)
+        }
         break
 
       case 'clear':
