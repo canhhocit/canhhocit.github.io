@@ -455,10 +455,15 @@ html[data-theme='dark'] .header-scrolled {
   border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-html[data-theme='dark'] section,
+html[data-theme='dark'] main > section,
 html[data-theme='dark'] footer {
   background-color: #070b14 !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme='dark'] .bg-dot-grid {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 html[data-theme='dark'] .bg-white,
