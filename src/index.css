@@ -466,6 +466,138 @@ html[data-theme='dark'] .bg-dot-grid {
   background-size: 24px 24px;
 }
 
+html[data-theme='dark'] .hero-glow {
+  background: radial-gradient(ellipse 70% 80% at 50% 0%, rgba(37, 99, 235, 0.2), rgba(7, 11, 20, 0) 72%) !important;
+}
+
+html[data-theme='dark'] .hero-primary-btn {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: 1px solid #3b82f6 !important;
+}
+
+html[data-theme='dark'] .hero-primary-btn:hover {
+  background: #1d4ed8 !important;
+}
+
+html[data-theme='dark'] .flagship-card {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.26) 0%, rgba(15, 23, 42, 0.92) 55%, rgba(15, 23, 42, 0.96) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+}
+
+html[data-theme='dark'] .flagship-card:hover {
+  border-color: rgba(96, 165, 250, 0.5) !important;
+}
+
+html[data-theme='dark'] .case-study-button {
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+html[data-theme='dark'] .case-study-button:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+html[data-theme='dark'] .contact-cta-card {
+  background: linear-gradient(135deg, #0f172a 0%, #172554 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.22) !important;
+}
+
+html[data-theme='dark'] .contact-cta-primary {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html[data-theme='dark'] .contact-cta-primary:hover {
+  background: #dbeafe !important;
+}
+
+html[data-theme='dark'] .contact-cta-secondary {
+  background: rgba(30, 41, 59, 0.9) !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+html[data-theme='dark'] .bg-blue-100,
+html[data-theme='dark'] .bg-blue-100\/80 {
+  background: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+}
+
+html[data-theme='dark'] .text-blue-800 {
+  color: #bfdbfe !important;
+}
+
+html[data-theme='dark'] .bg-amber-100 {
+  background: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html[data-theme='dark'] .text-amber-800,
+html[data-theme='dark'] .text-amber-900 {
+  color: #fde68a !important;
+}
+
+html[data-theme='dark'] .text-amber-600,
+html[data-theme='dark'] .text-amber-700 {
+  color: #fbbf24 !important;
+}
+
+html[data-theme='dark'] .text-emerald-600,
+html[data-theme='dark'] .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+
+html[data-theme='dark'] .border-blue-200,
+html[data-theme='dark'] .border-blue-200\/70,
+html[data-theme='dark'] .border-blue-200\/80,
+html[data-theme='dark'] .border-blue-200\/90 {
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+
+html[data-theme='dark'] .border-amber-200,
+html[data-theme='dark'] .border-amber-200\/70,
+html[data-theme='dark'] .border-amber-200\/90 {
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+
+html[data-theme='dark'] .bg-slate-900.text-white {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+html[data-theme='dark'] header a:hover,
+html[data-theme='dark'] header button:hover {
+  color: #f8fafc;
+}
+
+/* Multiplayer cursor builder intro */
+.builder-intro-overlay {
+  background-color: rgba(250, 250, 250, 0.94);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  backdrop-filter: blur(8px);
+}
+
+.builder-wireframe {
+  background: rgba(255, 255, 255, 0.52);
+  color: #0f172a;
+}
+
+html[data-theme='dark'] .builder-intro-overlay {
+  background-color: rgba(7, 11, 20, 0.95);
+  background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+}
+
+html[data-theme='dark'] .builder-wireframe {
+  background: rgba(15, 23, 42, 0.55);
+  color: #f8fafc;
+}
+
 html[data-theme='dark'] .bg-white,
 html[data-theme='dark'] .modal-surface,
 html[data-theme='dark'] .modal-header {

@@ -12,14 +12,36 @@ import { SupportModal } from './components/SupportModal'
 import { DevTerminal } from './components/DevTerminal'
 import { MiniGameModal } from './components/MiniGameModal'
 import { BotCompanion } from './components/BotCompanion'
+import { BuilderIntro } from './components/BuilderIntro'
 import { Coffee, Terminal as TerminalIcon, Gamepad2 } from 'lucide-react'
 import { PrintResume } from './components/PrintResume'
+
+const INTRO_STORAGE_KEY = 'portfolio-builder-intro-seen'
+
+function shouldPlayIntro(): boolean {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+    return localStorage.getItem(INTRO_STORAGE_KEY) !== '1'
+  } catch {
+    return false
+  }
+}
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero')
   const [isSupportOpen, setIsSupportOpen] = useState(false)
   const [isTerminalOpen, setIsTerminalOpen] = useState(false)
   const [isGameOpen, setIsGameOpen] = useState(false)
+  const [isIntroOpen, setIsIntroOpen] = useState<boolean>(shouldPlayIntro)
+
+  const handleFinishIntro = () => {
+    setIsIntroOpen(false)
+    try {
+      localStorage.setItem(INTRO_STORAGE_KEY, '1')
+    } catch {
+      // Ignore unavailable storage.
+    }
+  }
 
   // Scroll spy
   useEffect(() => {
@@ -89,7 +111,7 @@ export default function App() {
       </main>
 
       {/* Global Footer */}
-      <Footer />
+      <Footer onReplayIntro={() => setIsIntroOpen(true)} />
 
       {/* Interactive Robotics Companion (Bottom Left on Desktop) */}
       <BotCompanion
@@ -147,8 +169,13 @@ export default function App() {
           setIsTerminalOpen(false)
           setIsGameOpen(true)
         }}
+        onReplayIntro={() => {
+          setIsTerminalOpen(false)
+          setIsIntroOpen(true)
+        }}
       />
       <MiniGameModal isOpen={isGameOpen} onClose={() => setIsGameOpen(false)} />
+      <BuilderIntro isOpen={isIntroOpen} onFinish={handleFinishIntro} />
     </div>
     <PrintResume />
     </>

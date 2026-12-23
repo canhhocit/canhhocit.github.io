@@ -133,7 +133,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenSupport }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.45 }}
-          className="rounded-2xl bg-slate-900 text-white p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md"
+          className="contact-cta-card rounded-2xl bg-slate-900 text-white p-7 sm:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-md"
         >
           <div>
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2">
@@ -149,7 +149,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenSupport }) => {
               <button
                 type="button"
                 onClick={onOpenSupport}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold text-xs transition-colors cursor-pointer"
+                className="contact-cta-secondary inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold text-xs transition-colors cursor-pointer"
               >
                 <Coffee size={15} className="text-amber-400" />
                 <span>Buy Me a Coffee</span>
@@ -157,7 +157,7 @@ export const Contact: React.FC<ContactProps> = ({ onOpenSupport }) => {
             )}
             <a
               href={`mailto:${CONTACT_DATA.email}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-blue-50 font-semibold text-sm transition-all duration-200 shadow-xs focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="contact-cta-primary inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-blue-50 font-semibold text-sm transition-all duration-200 shadow-xs focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               <Mail size={16} />
               <span>Say Hello</span>

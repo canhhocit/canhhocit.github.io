@@ -1,13 +1,17 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUp, Mail, GitCommitHorizontal, ArrowUpRight, X, GitBranch } from 'lucide-react'
+import { ArrowUp, Mail, GitCommitHorizontal, ArrowUpRight, X, GitBranch, Sparkles } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './BrandIcons'
 import { PERSONAL_INFO } from '../data/portfolio'
 import { useGitCommits, formatRelativeTime } from '../hooks/useGitCommits'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onReplayIntro?: () => void
+}
+
+export const Footer: React.FC<FooterProps> = ({ onReplayIntro }) => {
   const { commits, latestCommit, isLive } = useGitCommits()
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
 
@@ -87,6 +91,18 @@ export const Footer: React.FC = () => {
               </div>
 
               <div className="h-4 w-px bg-slate-200" />
+
+              {onReplayIntro && (
+                <button
+                  type="button"
+                  onClick={onReplayIntro}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 py-1.5 px-2.5 rounded-lg hover:bg-slate-100 transition-colors cursor-pointer"
+                  title="Replay cursor assembly intro"
+                >
+                  <Sparkles size={13} />
+                  <span className="hidden sm:inline">Replay Intro</span>
+                </button>
+              )}
 
               <button
                 type="button"

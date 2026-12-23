@@ -9,6 +9,7 @@ interface DevTerminalProps {
   onClose: () => void
   onOpenSupport: () => void
   onOpenGame?: () => void
+  onReplayIntro?: () => void
 }
 
 interface CommandHistory {
@@ -16,7 +17,7 @@ interface CommandHistory {
   output: React.ReactNode
 }
 
-export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpenSupport, onOpenGame }) => {
+export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpenSupport, onOpenGame, onReplayIntro }) => {
   const { commits } = useGitCommits()
   const [input, setInput] = useState('')
   const [history, setHistory] = useState<CommandHistory[]>([
@@ -61,6 +62,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
             <div><span className="text-emerald-400 font-bold">git log</span> : Recent commit history</div>
             <div><span className="text-emerald-400 font-bold">game</span> : Launch Bug Hunter mini-game</div>
             <div><span className="text-emerald-400 font-bold">robot</span> : Inspect C-BOT telemetry</div>
+            <div><span className="text-emerald-400 font-bold">intro</span> : Replay cursor assembly intro</div>
             <div><span className="text-emerald-400 font-bold">coffee</span> : Open Buy Me a Coffee modal</div>
             <div><span className="text-emerald-400 font-bold">about</span> : Summary &amp; education</div>
             <div><span className="text-emerald-400 font-bold">contact</span> : Direct contact channels</div>
@@ -190,6 +192,18 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
     / \\   LIDAR: Nominal | DEPLOY: GitHub Pages`}
           </pre>
         )
+        break
+
+      case 'intro':
+      case 'replay':
+        output = (
+          <div className="p-2 rounded bg-blue-950/50 border border-blue-500/40 text-blue-300 text-xs my-1">
+            ✨ Replaying multiplayer cursor assembly intro...
+          </div>
+        )
+        if (onReplayIntro) {
+          setTimeout(() => onReplayIntro(), 200)
+        }
         break
 
       case 'clear':

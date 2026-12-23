@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = () => {
       {/* Subtle architectural radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-blue-50/70 via-white/40 to-transparent"
+        className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-blue-50/70 via-white/40 to-transparent"
       />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6">
@@ -113,7 +113,7 @@ export const Hero: React.FC<HeroProps> = () => {
               <button
                 type="button"
                 onClick={() => handleScrollTo('projects')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-blue-600 text-sm font-semibold transition-all duration-200 shadow-xs hover:shadow-md focus-visible:outline-2 focus-visible:outline-slate-900 focus-visible:outline-offset-2 cursor-pointer"
+                className="hero-primary-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-blue-600 text-sm font-semibold transition-all duration-200 shadow-xs hover:shadow-md focus-visible:outline-2 focus-visible:outline-slate-900 focus-visible:outline-offset-2 cursor-pointer"
               >
                 <FolderGit2 size={16} />
                 <span>Featured Projects</span>

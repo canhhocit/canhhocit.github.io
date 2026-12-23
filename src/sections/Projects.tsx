@@ -85,7 +85,7 @@ export const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.45 }}
-              className="p-6 sm:p-8 rounded-2xl border border-blue-200/90 bg-gradient-to-br from-blue-50/40 via-[#fafafa] to-white shadow-xs hover:border-blue-300 hover:shadow-sm transition-all duration-200"
+              className="flagship-card p-6 sm:p-8 rounded-2xl border border-blue-200/90 bg-gradient-to-br from-blue-50/40 via-[#fafafa] to-white shadow-xs hover:border-blue-300 hover:shadow-sm transition-all duration-200 cursor-pointer"
               onClick={() => setSelectedProject(flagshipProject)}
               role="button"
               tabIndex={0}
@@ -245,7 +245,10 @@ export const Projects: React.FC = () => {
                       <div className="mb-4 rounded-xl border border-slate-200/90 bg-white overflow-hidden text-xs">
                         <button
                           type="button"
-                          onClick={() => toggleArchitecture(project.id)}
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            toggleArchitecture(project.id)
+                          }}
                           className="w-full px-3.5 py-2 flex items-center justify-between text-slate-800 font-semibold hover:bg-slate-50 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center gap-2 text-blue-700">
