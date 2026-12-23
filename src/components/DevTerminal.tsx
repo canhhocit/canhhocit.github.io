@@ -25,7 +25,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       output: (
         <div className="text-neutral-300 space-y-1 mb-2">
           <p className="text-emerald-400 font-bold">
-            🚀 Welcome to Canh's Interactive Engineering Console [Version 2.4.0]
+            Welcome to Canh's Interactive Engineering Console [Version 2.4.0]
           </p>
           <p className="text-xs text-neutral-400">
             Type <span className="text-amber-300 font-mono">help</span> to view available commands or <span className="text-amber-300 font-mono">coffee</span> to support the dev.
@@ -109,7 +109,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       case 'donate':
         output = (
           <div className="p-2 rounded bg-amber-950/40 border border-amber-600/40 text-amber-300 text-xs my-1">
-            ☕ Activating Caffeine Dependency Injection protocol... Opening VietQR modal!
+            Activating Caffeine Dependency Injection protocol... Opening VietQR modal.
           </div>
         )
         setTimeout(() => onOpenSupport(), 300)
@@ -119,9 +119,9 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
         output = (
           <div className="text-xs text-neutral-300 space-y-1 py-1">
             <p className="font-bold text-white">{PERSONAL_INFO.name} — {PERSONAL_INFO.title}</p>
-            <p>🎓 Final-year IT Student (Class of 2027)</p>
-            <p>💼 Current: {PERSONAL_INFO.currentRole} at {PERSONAL_INFO.company}</p>
-            <p>🎯 Focus: Java Backend, Microservices &amp; Modern Full-Stack Systems</p>
+            <p>Education: Final-year IT Student (Class of 2027)</p>
+            <p>Current: {PERSONAL_INFO.currentRole} at {PERSONAL_INFO.company}</p>
+            <p>Focus: Java Backend, Microservices &amp; Modern Full-Stack Systems</p>
           </div>
         )
         break
@@ -129,9 +129,9 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       case 'contact':
         output = (
           <div className="text-xs text-neutral-300 space-y-1 py-1 font-mono">
-            <p>📧 Email: <a href={`mailto:${PERSONAL_INFO.email}`} className="text-cyan-400 hover:underline">{PERSONAL_INFO.email}</a></p>
-            <p>🐙 GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">{PERSONAL_INFO.github}</a></p>
-            <p>💼 LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">{PERSONAL_INFO.linkedin}</a></p>
+            <p>Email: <a href={`mailto:${PERSONAL_INFO.email}`} className="text-cyan-400 hover:underline">{PERSONAL_INFO.email}</a></p>
+            <p>GitHub: <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">{PERSONAL_INFO.github}</a></p>
+            <p>LinkedIn: <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="text-cyan-400 hover:underline">{PERSONAL_INFO.linkedin}</a></p>
           </div>
         )
         break
@@ -140,7 +140,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       case 'hire':
         output = (
           <div className="p-2 rounded bg-emerald-950/50 border border-emerald-500/40 text-emerald-300 text-xs font-mono my-1">
-            🚀 Root permission granted! Opening your mail client to reach Canh...
+            Root permission granted! Opening your mail client to reach Canh.
           </div>
         )
         setTimeout(() => {
@@ -173,7 +173,7 @@ export const DevTerminal: React.FC<DevTerminalProps> = ({ isOpen, onClose, onOpe
       case 'snake':
         output = (
           <div className="p-2 rounded bg-blue-950/50 border border-blue-500/40 text-blue-300 text-xs my-1">
-            🎮 Launching Bug Hunter mini-game...
+            Launching Bug Hunter mini-game...
           </div>
         )
         if (onOpenGame) {

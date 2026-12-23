@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, ArrowUpRight, Coffee, Terminal } from 'lucide-react'
+import { Menu, X, ArrowUpRight, Coffee, Terminal, Moon, Sun, Printer } from 'lucide-react'
 import { NAV_ITEMS, PERSONAL_INFO } from '../data/portfolio'
+import { useTheme } from '../contexts/useTheme'
+import { ScrollProgress } from './ScrollProgress'
 
 interface HeaderProps {
   activeSection: string
@@ -10,6 +12,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, onOpenTerminal }) => {
+  const { theme, toggleTheme } = useTheme()
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -72,8 +75,8 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-2xs py-3'
-          : 'bg-transparent py-4'
+          ? 'header-scrolled backdrop-blur-md border-b shadow-2xs py-3'
+          : 'header-base py-4'
       }`}
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between">
@@ -127,6 +130,24 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
 
         {/* Desktop Action Buttons */}
         <div className="hidden md:flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="theme-toggle"
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="theme-toggle"
+            title="Print or save resume as PDF"
+            aria-label="Print or save resume as PDF"
+          >
+            <Printer size={14} />
+          </button>
           {onOpenTerminal && (
             <button
               type="button"
@@ -204,6 +225,28 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
               })}
             </nav>
             <div className="pt-3 mt-3 border-t border-slate-200/80 grid grid-cols-2 gap-2 px-1">
+              <button
+                type="button"
+                onClick={() => {
+                  toggleTheme()
+                  setMobileMenuOpen(false)
+                }}
+                className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg theme-toggle-mobile"
+              >
+                {theme === 'light' ? <Moon size={14} /> : <Sun size={14} />}
+                <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  window.print()
+                }}
+                className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg theme-toggle-mobile"
+              >
+                <Printer size={14} />
+                <span>Resume</span>
+              </button>
               {onOpenSupport && (
                 <button
                   type="button"
@@ -246,6 +289,7 @@ export const Header: React.FC<HeaderProps> = ({ activeSection, onOpenSupport, on
           </motion.div>
         )}
       </AnimatePresence>
+      <ScrollProgress />
     </header>
   )
 }

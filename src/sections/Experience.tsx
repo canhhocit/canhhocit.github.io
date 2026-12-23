@@ -1,8 +1,8 @@
 import React from 'react'
-import { motion } from 'framer-motion'
 import { Building2, Calendar, CheckCircle2, MapPin } from 'lucide-react'
 import { SectionHeading } from '../components/SectionHeading'
 import { EXPERIENCE_DATA } from '../data/portfolio'
+import { SpotlightCard } from '../components/SpotlightCard'
 
 const EXPERIENCE_STACK = ['Spring Boot 3', 'Spring Security 6', 'React', 'TypeScript', 'Tailwind CSS', 'WCAG 2.2 AA']
 
@@ -17,13 +17,9 @@ export const Experience: React.FC = () => {
         />
 
         <div className="space-y-6">
-          {EXPERIENCE_DATA.map((exp, index) => (
-            <motion.div
+          {EXPERIENCE_DATA.map((exp) => (
+            <SpotlightCard
               key={exp.role + exp.company}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
               className="rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-sm hover:border-slate-300 transition-all duration-200 p-6 sm:p-8"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -83,7 +79,7 @@ export const Experience: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

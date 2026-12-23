@@ -91,7 +91,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                     <span className="text-xs font-semibold text-neutral-800">Current Caffeine Level: </span>
                     <span className="text-xs font-bold text-amber-700">{caffeineLevel}%</span>
                     <p className="text-[11px] text-neutral-600">
-                      {caffeineLevel < 80 ? '⚡ Running low on caffeine for late-night debugging' : '🔥 Fully charged and ready to ship clean code!'}
+                      {caffeineLevel < 80 ? 'Caffeine reserve is low for late-night debugging.' : 'Fully charged and ready to ship clean code.'}
                     </p>
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
                       animate={{ opacity: 1, y: 0 }}
                       className="p-2 text-center text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg font-medium"
                     >
-                      🎉 Thank you so much for fueling my engineering journey!
+                      Thank you for supporting my engineering journey.
                     </motion.div>
                   )}
                 </div>
@@ -249,7 +249,7 @@ export const SupportModal: React.FC<SupportModalProps> = ({ isOpen, onClose }) =
             {/* Footer */}
             <div className="px-6 py-3 border-t border-neutral-100 bg-[#fafaf9] flex items-center justify-between">
               <span className="text-xs text-neutral-500 flex items-center gap-1">
-                Built with ☕ and Clean Code
+                Built with coffee and clean code
               </span>
               <button
                 type="button"

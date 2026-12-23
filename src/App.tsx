@@ -13,6 +13,7 @@ import { DevTerminal } from './components/DevTerminal'
 import { MiniGameModal } from './components/MiniGameModal'
 import { BotCompanion } from './components/BotCompanion'
 import { Coffee, Terminal as TerminalIcon, Gamepad2 } from 'lucide-react'
+import { PrintResume } from './components/PrintResume'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero')
@@ -59,7 +60,8 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fafafa] text-slate-900 selection:bg-blue-100 selection:text-blue-900 relative">
+    <>
+    <div className="app-shell min-h-screen flex flex-col bg-[#fafafa] text-slate-900 selection:bg-blue-100 selection:text-blue-900 relative">
       {/* Skip to Main Content Link for Accessibility */}
       <a
         href="#main-content"
@@ -148,5 +150,7 @@ export default function App() {
       />
       <MiniGameModal isOpen={isGameOpen} onClose={() => setIsGameOpen(false)} />
     </div>
+    <PrintResume />
+    </>
   )
 }

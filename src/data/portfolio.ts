@@ -27,6 +27,11 @@ export interface ProjectItem {
   liveUrl?: string
   architecture?: string
   isFeatured?: boolean
+  metrics: string[]
+  problem: string
+  solution: string
+  architectureNodes: string[]
+  learnings: string[]
 }
 
 export interface SkillCategory {
@@ -123,6 +128,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     githubUrl: 'https://github.com/canhhocit/CampusHub-Microservice',
     architecture:
       'Client (React 19) → API Gateway (8080) → Eureka Registry (8761) → [Identity, Product, Locker, Order, Payment, Media, Notification] → PostgreSQL (5 schemas) + RabbitMQ + Redis',
+    metrics: ['7 microservices', '5 PostgreSQL schemas', 'RabbitMQ event workflows', 'Redis caching & protection'],
+    problem: 'A campus marketplace needs coordinated locker handovers, order payments, identity, notifications, and media workflows without coupling independent product domains.',
+    solution: 'The platform separates identity, catalog, locker, order, payment, media, and notification capabilities behind a Spring Cloud gateway, with asynchronous RabbitMQ workflows and Redis-backed rate limiting and idempotency protection.',
+    architectureNodes: ['React 19 Client', 'Spring Cloud Gateway', 'Eureka Registry', '7 Domain Services', 'PostgreSQL Schemas', 'RabbitMQ + Redis'],
+    learnings: ['Keep service boundaries aligned with business domains.', 'Use asynchronous events for multi-service workflows.', 'Protect external payment callbacks with idempotency checks.', 'Separate configuration and infrastructure concerns across services.'],
   },
   {
     id: 'wifi-captive-portal',
@@ -148,6 +158,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
       'Tailwind CSS',
       'WCAG 2.2 AA',
     ],
+    metrics: ['Spring Boot 3 modular services', 'Gateway AP health monitoring', 'Mobile-first 375–430px flow', 'WCAG 2.2 AA target'],
+    problem: 'Municipal public facilities need secure, accessible, and resilient network access while administrators must monitor gateways, sessions, and device activity.',
+    solution: 'A modular Spring Boot backend manages authentication and session lifecycles; a React captive interface provides the citizen flow while a gateway monitoring layer tracks AP health and network fallback behavior.',
+    architectureNodes: ['Citizen Device', 'React Captive Portal', 'Spring Security Backend', 'Gateway / AP Network', 'Session & Audit Data'],
+    learnings: ['Session lifecycle validation is as important as the login screen.', 'Health telemetry should degrade gracefully when a gateway is offline.', 'Mobile-first accessibility must be tested in the target viewport.', 'Municipal workflows require clear audit and administrative visibility.'],
   },
   {
     id: 'learninghub-lms',
@@ -179,6 +194,11 @@ export const PROJECTS_DATA: ProjectItem[] = [
     githubUrl: 'https://github.com/canhhocit/LMS-backend',
     architecture:
       'Client (React + Flutter) → Spring Boot Modular Monolith (8 Business Domain Modules) → PostgreSQL 16 + Flyway + Cloudinary + Brevo Mailer',
+    metrics: ['8 domain modules', 'Automated attendance checks', 'Timed quiz engine', 'Flyway schema migrations'],
+    problem: 'A university LMS must coordinate academic structures, attendance, quizzes, grading, registration, notifications, and documents without losing consistency across modules.',
+    solution: 'LearningHub uses a modular monolith with strict domain boundaries, PostgreSQL persistence, Flyway migrations, external document and mail integrations, and a shared React and Flutter client strategy.',
+    architectureNodes: ['React + Flutter Clients', 'Spring Boot Modular Monolith', '8 Domain Modules', 'PostgreSQL + Flyway', 'Cloudinary + Brevo'],
+    learnings: ['A modular monolith can provide clean boundaries without distributed-system overhead.', 'Business rules such as attendance thresholds should live inside the academic domain.', 'Quiz grading and transcript calculation require deterministic domain logic.', 'Schema migrations need versioned, repeatable operational discipline.'],
   },
 ]
 
@@ -208,7 +228,7 @@ export const SUPPORT_DATA = {
     {
       id: 'coffee',
       name: 'Iced Coffee',
-      icon: '☕',
+      icon: 'Coffee',
       price: '15,000 VND',
       amount: 15000,
       description: 'Enough fuel for 500 lines of clean Spring Boot code.',
@@ -218,7 +238,7 @@ export const SUPPORT_DATA = {
     {
       id: 'milktea',
       name: 'Milk Tea',
-      icon: '🧋',
+      icon: 'Milk Tea',
       price: '35,000 VND',
       amount: 35000,
       description: 'Boosts focus by 200% when debugging Microservices.',
@@ -228,7 +248,7 @@ export const SUPPORT_DATA = {
     {
       id: 'pho',
       name: 'Beef Pho Bowl',
-      icon: '🍜',
+      icon: 'Meal',
       price: '50,000 VND',
       amount: 50000,
       description: 'Saves the dev during a 2 AM production hotfix.',
@@ -238,7 +258,7 @@ export const SUPPORT_DATA = {
     {
       id: 'angel',
       name: 'Angel Sponsor',
-      icon: '🚀',
+      icon: 'Sponsor',
       price: 'Custom',
       amount: 100000,
       description: 'Angel backing for my 2027 Engineering Capstone.',

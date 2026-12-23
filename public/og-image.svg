@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#cbd5e1"/>
+    </pattern>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="0.48" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#fafafa"/>
+  <rect width="1200" height="630" fill="url(#dots)" opacity="0.7"/>
+  <circle cx="990" cy="170" r="280" fill="url(#glow)" opacity="0.9"/>
+  <rect x="62" y="62" width="1076" height="506" rx="28" fill="#ffffff" fill-opacity="0.82" stroke="#dbe3ef" stroke-width="2"/>
+
+  <g transform="translate(105 112)">
+    <rect width="72" height="72" rx="18" fill="#0f172a"/>
+    <text x="36" y="47" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700" text-anchor="middle">HC</text>
+  </g>
+
+  <text x="105" y="224" fill="#2563eb" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" letter-spacing="5">FULL-STACK ENGINEER</text>
+  <text x="105" y="292" fill="#0f172a" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="64" font-weight="800">Pham Huu Canh</text>
+  <text x="105" y="340" fill="#475569" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="31" font-weight="600">Full-Stack Developer</text>
+  <rect x="105" y="374" width="700" height="2" fill="#dbe3ef"/>
+  <text x="105" y="424" fill="#334155" font-family="JetBrains Mono, monospace" font-size="22" font-weight="600">Java / Spring Boot  •  React / TypeScript  •  Microservices</text>
+
+  <g transform="translate(850 190)">
+    <rect x="0" y="0" width="220" height="250" rx="24" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <rect x="18" y="34" width="184" height="112" rx="18" fill="#020617" stroke="#475569" stroke-width="2"/>
+    <circle cx="68" cy="90" r="11" fill="#38bdf8"/>
+    <circle cx="152" cy="90" r="11" fill="#38bdf8"/>
+    <rect x="62" y="126" width="96" height="8" rx="4" fill="#334155"/>
+    <rect x="79" y="126" width="62" height="8" rx="4" fill="#34d399"/>
+    <circle cx="110" cy="192" r="23" fill="#10b981" opacity="0.18"/>
+    <circle cx="110" cy="192" r="8" fill="#34d399"/>
+  </g>
+
+  <rect x="105" y="502" width="6" height="34" rx="3" fill="#2563eb"/>
+  <text x="126" y="526" fill="#64748b" font-family="JetBrains Mono, monospace" font-size="18">canhhocit.github.io</text>
+  <rect x="948" y="510" width="145" height="32" rx="16" fill="#ecfdf5" stroke="#bbf7d0"/>
+  <circle cx="966" cy="526" r="5" fill="#10b981"/>
+  <text x="981" y="532" fill="#047857" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">SYSTEM ONLINE</text>
+</svg>

@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, Mail, FolderGit2 } from 'lucide-react'
+import { ArrowDown, Mail, FolderGit2, Printer } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../components/BrandIcons'
 import { PERSONAL_INFO } from '../data/portfolio'
 
@@ -127,6 +127,14 @@ export const Hero: React.FC<HeroProps> = () => {
               >
                 <Mail size={16} />
                 <span>Get In Touch</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-slate-800 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50/40 text-sm font-semibold transition-all duration-200 shadow-2xs focus-visible:outline-2 focus-visible:outline-blue-600 focus-visible:outline-offset-2 cursor-pointer"
+              >
+                <Printer size={16} />
+                <span>Resume</span>
               </button>
 
               {/* Direct Social Links */}

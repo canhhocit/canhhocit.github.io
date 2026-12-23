@@ -4,6 +4,7 @@ import { ExternalLink, Layers, CheckCircle2, ChevronDown, ChevronUp, Sparkles, L
 import { GithubIcon } from '../components/BrandIcons'
 import { SectionHeading } from '../components/SectionHeading'
 import { PROJECTS_DATA, type ProjectItem } from '../data/portfolio'
+import { ProjectDetailModal } from '../components/ProjectDetailModal'
 
 const ArchitectureFlow: React.FC<{ architecture: string }> = ({ architecture }) => {
   const nodes = architecture.split('→').map((node) => node.trim()).filter(Boolean)
@@ -26,6 +27,7 @@ const ArchitectureFlow: React.FC<{ architecture: string }> = ({ architecture }) 
 
 export const Projects: React.FC = () => {
   const [expandedArchitecture, setExpandedArchitecture] = useState<string | null>(null)
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
 
   const toggleArchitecture = (id: string) => {
     setExpandedArchitecture((prev) => (prev === id ? null : id))
@@ -84,6 +86,12 @@ export const Projects: React.FC = () => {
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.45 }}
               className="p-6 sm:p-8 rounded-2xl border border-blue-200/90 bg-gradient-to-br from-blue-50/40 via-[#fafafa] to-white shadow-xs hover:border-blue-300 hover:shadow-sm transition-all duration-200"
+              onClick={() => setSelectedProject(flagshipProject)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') setSelectedProject(flagshipProject)
+              }}
             >
               {/* Header */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -96,7 +104,19 @@ export const Projects: React.FC = () => {
                     Flagship Architecture
                   </span>
                 </div>
-                {renderActionButtons(flagshipProject)}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      setSelectedProject(flagshipProject)
+                    }}
+                    className="case-study-button"
+                  >
+                    Case Study
+                  </button>
+                  {renderActionButtons(flagshipProject)}
+                </div>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
@@ -167,6 +187,12 @@ export const Projects: React.FC = () => {
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
                   className="p-6 sm:p-7 rounded-2xl border border-slate-200/90 bg-[#fafafa] hover:bg-white hover:border-slate-300 hover:shadow-sm transition-all duration-200 flex flex-col justify-between h-full"
+                  onClick={() => setSelectedProject(project)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') setSelectedProject(project)
+                  }}
                 >
                   <div>
                     {/* Category & Actions */}
@@ -174,7 +200,19 @@ export const Projects: React.FC = () => {
                       <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/70">
                         {project.category}
                       </span>
-                      {renderActionButtons(project)}
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            setSelectedProject(project)
+                          }}
+                          className="case-study-button"
+                        >
+                          Details
+                        </button>
+                        {renderActionButtons(project)}
+                      </div>
                     </div>
 
                     {/* Title & Subtitle */}
@@ -249,6 +287,7 @@ export const Projects: React.FC = () => {
           </div>
         </div>
       </div>
+      <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   )
 }
