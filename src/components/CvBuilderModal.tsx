@@ -1,10 +1,20 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Check, Printer, Star, X } from 'lucide-react'
+import { Check, Lock, Printer, Star, Unlock, X } from 'lucide-react'
 import { CV_PROJECTS } from '../data/resumeData'
 import { PrintResume, type CvPrintOptions } from './PrintResume'
 import { useGitHubRepoMeta } from '../hooks/useGitHubRepoMeta'
 import type { Lang } from '../contexts/languageCtx'
+
+const PHONE_UNLOCK_HASH = '3b0016f099436bc9c1282b58791df2caec62e27474fed1a594de77b6846e9056'
+
+async function sha256Hex(value: string): Promise<string> {
+  const bytes = new TextEncoder().encode(value)
+  const buffer = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(buffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
 
 interface CvBuilderModalProps {
   isOpen: boolean
@@ -23,6 +33,26 @@ export const CvBuilderModal: React.FC<CvBuilderModalProps> = ({
 }) => {
   const isVi = uiLang === 'vi'
   const repoMeta = useGitHubRepoMeta()
+  const [showPassPrompt, setShowPassPrompt] = useState(false)
+  const [passInput, setPassInput] = useState('')
+  const [passError, setPassError] = useState(false)
+
+  const handleUnlockPhone = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault()
+    try {
+      const hashed = await sha256Hex(passInput.trim())
+      if (hashed === PHONE_UNLOCK_HASH) {
+        onChangeOptions({ ...options, showPhone: true })
+        setShowPassPrompt(false)
+        setPassInput('')
+        setPassError(false)
+      } else {
+        setPassError(true)
+      }
+    } catch {
+      setPassError(true)
+    }
+  }
 
   useEffect(() => {
     if (!isOpen) return
@@ -138,6 +168,62 @@ export const CvBuilderModal: React.FC<CvBuilderModalProps> = ({
                       />
                       <span>{isVi ? 'Hiển thị ngày sinh (26/06/2005)' : 'Show date of birth (26/06/2005)'}</span>
                     </label>
+
+                    {/* Password-protected Phone Number Toggle */}
+                    <div className="pt-1.5">
+                      {options.showPhone ? (
+                        <button
+                          type="button"
+                          onClick={() => onChangeOptions({ ...options, showPhone: false })}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition-colors cursor-pointer"
+                        >
+                          <Unlock size={13} />
+                          <span>{isVi ? 'Đang hiện SĐT · Bấm để ẩn' : 'Phone visible · Click to hide'}</span>
+                        </button>
+                      ) : (
+                        <div className="space-y-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowPassPrompt((v) => !v)
+                              setPassError(false)
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-black/5 hover:bg-black/10 border border-black/12 text-[#141414] text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            <Lock size={13} />
+                            <span>{isVi ? 'Hiện SĐT (cần mật khẩu)' : 'Show phone number (locked)'}</span>
+                          </button>
+
+                          {showPassPrompt && (
+                            <form onSubmit={handleUnlockPhone} className="flex items-center gap-1.5">
+                              <input
+                                type="password"
+                                value={passInput}
+                                onChange={(e) => {
+                                  setPassInput(e.target.value)
+                                  setPassError(false)
+                                }}
+                                placeholder={isVi ? 'Nhập mật khẩu...' : 'Enter password...'}
+                                className="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-white border border-black/20 text-xs text-[#141414] outline-none focus:border-[#141414]"
+                                autoFocus
+                              />
+                              <button
+                                type="submit"
+                                className="h-8 px-3 rounded-lg bg-[#141414] hover:bg-[#2a2a2a] text-[#f4f1ea] text-xs font-semibold shrink-0 cursor-pointer"
+                              >
+                                {isVi ? 'Mở' : 'Unlock'}
+                              </button>
+                            </form>
+                          )}
+
+                          {passError && (
+                            <p className="text-[11px] text-rose-600 font-medium">
+                              {isVi ? 'Mật khẩu không đúng.' : 'Incorrect password.'}
+                            </p>
+                          )}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 

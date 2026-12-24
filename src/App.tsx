@@ -21,6 +21,7 @@ function AppShell() {
     selectedIds: CV_PROJECTS.filter((p) => p.defaultSelected).map((p) => p.id),
     showAvatar: true,
     showDob: true,
+    showPhone: false,
   })
 
   const openCvBuilder = () => {

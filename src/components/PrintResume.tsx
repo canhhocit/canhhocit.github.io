@@ -7,6 +7,7 @@ export interface CvPrintOptions {
   selectedIds: string[]
   showAvatar: boolean
   showDob: boolean
+  showPhone: boolean
 }
 
 interface PrintResumeProps {
@@ -15,7 +16,7 @@ interface PrintResumeProps {
 }
 
 export const PrintResume: React.FC<PrintResumeProps> = ({ options, preview = false }) => {
-  const { lang, selectedIds, showAvatar, showDob } = options
+  const { lang, selectedIds, showAvatar, showDob, showPhone } = options
   const isVi = lang === 'vi'
   const projects = CV_PROJECTS.filter((p) => selectedIds.includes(p.id))
 
@@ -47,9 +48,11 @@ export const PrintResume: React.FC<PrintResumeProps> = ({ options, preview = fal
                 <strong>{isVi ? 'Ngày sinh:' : 'Date of birth:'}</strong> {PROFILE_DATA.dob}
               </p>
             )}
-            <p>
-              <strong>{isVi ? 'Số điện thoại:' : 'Phone:'}</strong> {PROFILE_DATA.phone}
-            </p>
+            {showPhone && (
+              <p>
+                <strong>{isVi ? 'Số điện thoại:' : 'Phone:'}</strong> {PROFILE_DATA.phone}
+              </p>
+            )}
             <p>
               <strong>Email:</strong> {PROFILE_DATA.email}
             </p>
