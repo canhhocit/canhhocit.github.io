@@ -58,19 +58,15 @@
   font-family: var(--font-display);
 }
 
-/* Full-screen 3D Book Stage */
+/* Full-screen 3D Book Stage (visually in front of dimmed HUD; only books catch pointer events) */
 .folio-stage {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 25;
   perspective: 1900px;
   touch-action: none;
   overflow: hidden;
-  cursor: grab;
-}
-
-.folio-stage:active {
-  cursor: grabbing;
+  pointer-events: none;
 }
 
 /* Individual 3D Book */

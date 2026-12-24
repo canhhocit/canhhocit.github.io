@@ -165,19 +165,24 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({ book, compact = fals
 
       {/* Top Meta Row */}
       {!compact && (
-        <div className="relative z-10 flex items-center justify-between text-[0.58em] font-mono font-semibold uppercase tracking-[0.14em] opacity-80">
+        <div className="relative z-10 flex items-center justify-between gap-1 text-[0.52em] font-mono font-semibold uppercase tracking-[0.12em] opacity-85">
           <span>{volNum}</span>
-          <span>{categoryLabel}</span>
+          <span className="text-right leading-none">{categoryLabel}</span>
         </div>
       )}
 
       {/* Title Block */}
-      <div className="relative z-10 my-auto">
+      <div className="relative z-10 my-auto min-w-0">
         {!compact && (
           <h3
-            className="font-display font-bold leading-[0.95] tracking-[-0.04em]"
+            className="font-display font-bold leading-[0.94] tracking-[-0.04em] break-words"
             style={{
-              fontSize: title.length > 12 ? '1.12em' : '1.38em',
+              fontSize:
+                title.length > 11
+                  ? '0.92em'
+                  : title.length > 8
+                    ? '1.06em'
+                    : '1.28em',
               color: coverStyle === 'signal' ? '#141414' : coverInk,
             }}
           >
@@ -189,14 +194,14 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({ book, compact = fals
       {/* Bottom Author / Year Row */}
       {!compact && (
         <div
-          className="relative z-10 flex items-end justify-between gap-2 text-[0.55em] font-mono uppercase tracking-[0.1em]"
+          className="relative z-10 flex items-end justify-between gap-1.5 text-[0.46em] font-mono uppercase tracking-[0.06em] leading-tight"
           style={{
             color: coverStyle === 'signal' ? '#f5e72d' : coverInk,
-            opacity: coverStyle === 'signal' ? 0.95 : 0.78,
+            opacity: coverStyle === 'signal' ? 0.95 : 0.82,
           }}
         >
-          <span className="truncate">{author}</span>
-          <span>{year}</span>
+          <span className="min-w-0 break-words">{author}</span>
+          <span className="shrink-0">{year}</span>
         </div>
       )}
     </div>

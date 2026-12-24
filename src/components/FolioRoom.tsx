@@ -9,7 +9,6 @@ import {
   Copy,
   ExternalLink,
   Gamepad2,
-  GitCommitHorizontal,
   Grid3X3,
   Lock,
   Mail,
@@ -29,7 +28,6 @@ import {
 import { BookCoverArt } from './BookCoverArt'
 import { GithubIcon } from './BrandIcons'
 import { PROFILE_DATA } from '../data/resumeData'
-import { useGitCommits, formatRelativeTime } from '../hooks/useGitCommits'
 import { useLanguage } from '../contexts/useLanguage'
 
 interface FolioRoomProps {
@@ -149,7 +147,6 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   useEffect(() => {
     booksRef.current = books
   }, [books])
-  const { commits, latestCommit, isLive } = useGitCommits()
 
   const [layout, setLayout] = useState<'orbit' | 'grid'>('orbit')
   const [activeCategory, setActiveCategory] = useState<FolioCategory | null>(null)
@@ -157,9 +154,9 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   const [searchFocused, setSearchFocused] = useState(false)
   const [searchIdx, setSearchIdx] = useState(0)
   const [focusId, setFocusId] = useState<string | null>(null)
+  const [pageIdx, setPageIdx] = useState(0)
   const [sampleOpen, setSampleOpen] = useState(false)
   const [shelfOpen, setShelfOpen] = useState(false)
-  const [commitsOpen, setCommitsOpen] = useState(false)
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [shelfBump, setShelfBump] = useState(false)
@@ -182,6 +179,10 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   const frontRefs = useRef<(HTMLDivElement | null)[]>([])
   const searchInputRef = useRef<HTMLInputElement>(null)
   const shelfBtnRef = useRef<HTMLButtonElement>(null)
+  const headerCenterRef = useRef<HTMLDivElement>(null)
+  const headerLeftRef = useRef<HTMLDivElement>(null)
+  const footerLeftRef = useRef<HTMLDivElement>(null)
+  const footerRightRef = useRef<HTMLDivElement>(null)
   const toastTimerRef = useRef<number | null>(null)
   const openTimerRef = useRef<number | null>(null)
 
@@ -312,6 +313,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   // Open focus view helper
   const openBook = useCallback((id: string) => {
     setFocusId(id)
+    setPageIdx(0)
     setSampleOpen(false)
     setSearchFocused(false)
     setShelfOpen(false)
@@ -352,7 +354,6 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       if (e.key === 'Escape') {
         if (focusId) closeBook()
         else if (shelfOpen) setShelfOpen(false)
-        else if (commitsOpen) setCommitsOpen(false)
         else if (searchFocused) setSearchFocused(false)
         return
       }
@@ -362,7 +363,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
     window.addEventListener('keydown', handleKey)
     return () => window.removeEventListener('keydown', handleKey)
-  }, [focusId, closeBook, navigateBook, shelfOpen, commitsOpen, searchFocused])
+  }, [focusId, closeBook, navigateBook, shelfOpen, searchFocused])
 
   // Switch Orbit <-> Grid with energy kick
   const toggleLayout = useCallback((next?: 'orbit' | 'grid') => {
@@ -606,18 +607,11 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
           const depth = 0.6 + book.seed * 0.8
 
           tx = W / 2 + pos.x
-          ty = H * 0.53 + pos.y
+          ty = H * 0.52 + pos.y
 
-          // Top clearance so wordmark & search bar stay clear
-          if (Math.abs(pos.x) < W * 0.24 && pos.y < 0) {
-            const c = 1 - Math.abs(pos.x) / (W * 0.24)
-            ty -= c * (H * 0.04 + BH * 0.12)
-            ts *= 1 - c * 0.24
-          }
-
-          // Subtle bob, sway & parallax
-          tx += (mx - 0.5) * -36 * depth
-          ty += (my - 0.5) * -24 * depth + Math.sin(elapsed * 0.72 + i * 1.7) * 5
+          // Subtle bob, sway & parallax (keep full bold book size)
+          tx += (mx - 0.5) * -32 * depth
+          ty += (my - 0.5) * -22 * depth + Math.sin(elapsed * 0.72 + i * 1.7) * 5
           trz = book.baseTilt + st.extraTilt + Math.sin(elapsed * 0.5 + i * 1.3) * 2.2
           trx = (my - 0.5) * -16
           try_ = (mx - 0.5) * 22
@@ -699,6 +693,39 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
         if (el) el.style.zIndex = String(10 + rank)
       })
 
+      // Auto-dim HUD elements smoothly whenever an orbiting book passes over them
+      const dimZone = (el: HTMLElement | null) => {
+        if (!el) return
+        if (curFocus || curLayout !== 'orbit') {
+          el.style.opacity = ''
+          return
+        }
+        const rect = el.getBoundingClientRect()
+        if (rect.width === 0 || rect.height === 0) return
+        let overlapped = false
+        for (let i = 0; i < curBooks.length; i++) {
+          const st = statesRef.current[i]
+          if (st.o.p < 0.3) continue
+          const halfW = (BW * st.s.p) * 0.52
+          const halfH = (BH * st.s.p) * 0.52
+          if (
+            st.x.p + halfW > rect.left &&
+            st.x.p - halfW < rect.right &&
+            st.y.p + halfH > rect.top &&
+            st.y.p - halfH < rect.bottom
+          ) {
+            overlapped = true
+            break
+          }
+        }
+        el.style.opacity = overlapped ? '0.26' : '1'
+      }
+
+      dimZone(headerCenterRef.current)
+      dimZone(headerLeftRef.current)
+      dimZone(footerLeftRef.current)
+      dimZone(footerRightRef.current)
+
       rafId = requestAnimationFrame(tick)
     }
 
@@ -748,7 +775,8 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   }
 
   const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.target !== stageRef.current) return
+    const target = e.target as HTMLElement
+    if (target.closest('button, a, input, aside, header, footer, [role="button"]')) return
     if (focusIdRef.current) {
       closeBook()
       return
@@ -765,7 +793,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       vy: 0,
       moved: false,
     }
-    stageRef.current?.setPointerCapture(e.pointerId)
+    e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   const handleStagePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -773,8 +801,8 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
     dragRef.current = null
     if (!drag) return
 
-    if (stageRef.current?.hasPointerCapture(e.pointerId)) {
-      stageRef.current.releasePointerCapture(e.pointerId)
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId)
     }
 
     if (drag.type === 'book') {
@@ -818,28 +846,27 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       vy: 0,
       moved: false,
     }
-    stageRef.current?.setPointerCapture(e.pointerId)
+    stageRef.current?.parentElement?.setPointerCapture(e.pointerId)
   }
 
   const miniBook = books[miniIndex % books.length]
   const savedBooks = books.filter((b) => savedIds.includes(b.id))
 
   return (
-    <div className="app-shell relative w-screen h-screen overflow-hidden select-none">
+    <div
+      className="app-shell relative w-screen h-screen overflow-hidden select-none cursor-grab active:cursor-grabbing"
+      onPointerMove={handleStagePointerMove}
+      onPointerDown={handleStagePointerDown}
+      onPointerUp={handleStagePointerUp}
+      onWheel={handleWheel}
+      onPointerLeave={() => {
+        pointerRef.current = { mx: 0.5, my: 0.5, px: -9999, py: -9999 }
+        hoverIdRef.current = null
+        setTooltip(null)
+      }}
+    >
       {/* FULL-SCREEN 3D BOOK STAGE */}
-      <div
-        ref={stageRef}
-        className="folio-stage"
-        onPointerMove={handleStagePointerMove}
-        onPointerDown={handleStagePointerDown}
-        onPointerUp={handleStagePointerUp}
-        onWheel={handleWheel}
-        onPointerLeave={() => {
-          pointerRef.current = { mx: 0.5, my: 0.5, px: -9999, py: -9999 }
-          hoverIdRef.current = null
-          setTooltip(null)
-        }}
-      >
+      <div ref={stageRef} className="folio-stage">
         {books.map((book, i) => (
           <div
             key={book.id}
@@ -868,23 +895,42 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
             />
 
             <div className="folio-b3d">
-              {/* First inner page (visible when cover opens) */}
+              {/* Multi-page inner sheet (visible when cover opens) */}
               <div className="folio-page1">
-                <div>
-                  <span className="block font-mono uppercase tracking-[0.14em] text-[#86827a] text-[calc(var(--bw)*0.048)]">
-                    {book.categoryLabel} · {book.year}
-                  </span>
-                  <h4 className="font-display font-bold leading-[1.05] tracking-tight mt-1 text-[calc(var(--bw)*0.11)]">
-                    {book.title}
-                  </h4>
-                  <p className="mt-2 leading-[1.45] text-[#45423d] text-[calc(var(--bw)*0.055)] line-clamp-6">
-                    {book.pageExcerpt}
-                  </p>
-                </div>
-                <div className="pt-2 border-t border-black/10 flex items-center justify-between font-mono text-[calc(var(--bw)*0.046)] text-[#6b675f]">
-                  <span className="truncate">{book.author}</span>
-                  <span>p.01</span>
-                </div>
+                {(() => {
+                  const activePageIdx =
+                    focusId === book.id ? Math.min(pageIdx, book.pages.length - 1) : 0
+                  const pg = book.pages[activePageIdx]
+                  const totalPages = book.pages.length
+                  return (
+                    <>
+                      <div className="overflow-hidden">
+                        <span className="block font-mono uppercase tracking-[0.12em] text-[#86827a] text-[calc(var(--bw)*0.044)]">
+                          {book.categoryLabel} · {pg.label}
+                        </span>
+                        <h4 className="font-display font-bold leading-[1.06] tracking-tight mt-1 text-[calc(var(--bw)*0.095)]">
+                          {pg.heading}
+                        </h4>
+                        <p className="mt-2 leading-[1.45] text-[#3a3732] text-[calc(var(--bw)*0.052)] whitespace-pre-line">
+                          {pg.body}
+                        </p>
+                        {pg.bullets && pg.bullets.length > 0 && (
+                          <ul className="mt-2 space-y-1 pl-3 list-disc text-[calc(var(--bw)*0.046)] text-[#45423d] leading-snug">
+                            {pg.bullets.map((item, bIdx) => (
+                              <li key={bIdx}>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                      <div className="pt-2 border-t border-black/10 flex items-center justify-between font-mono text-[calc(var(--bw)*0.042)] text-[#6b675f]">
+                        <span className="truncate">{book.title}</span>
+                        <span>
+                          p.{String(activePageIdx + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
+                        </span>
+                      </div>
+                    </>
+                  )
+                })()}
               </div>
 
               {/* Front Cover + Reverse Endpaper */}
@@ -931,35 +977,28 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
       {/* TOP BAR */}
       <header
-        className={`fixed top-0 inset-x-0 z-30 px-4 sm:px-7 py-4 flex items-start justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
+        className={`fixed top-0 inset-x-0 z-20 px-4 sm:px-7 py-4 flex items-start justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
           focusId ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        {/* Top Left: Counter + Live Commit Telemetry */}
-        <div className="hidden md:flex flex-col items-start gap-1.5 pointer-events-auto">
+        {/* Top Left: Clean Counter (commit pill hidden as requested) */}
+        <div
+          ref={headerLeftRef}
+          className="hidden md:flex flex-col items-start gap-1 pointer-events-auto transition-opacity duration-300"
+        >
           <p className="text-xs font-medium text-[#6b675f]">
             <span className="font-semibold text-[#141414]">
               {isVi ? '12 tập hồ sơ' : '12 volumes'}
             </span>{' '}
             · {PROFILE_DATA.fullName[lang]}
           </p>
-          {latestCommit && (
-            <button
-              type="button"
-              onClick={() => setCommitsOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fbfaf6]/85 backdrop-blur-md border border-black/10 hover:border-black/25 text-[10px] font-mono text-[#524f49] transition-colors cursor-pointer"
-              title={isVi ? 'Xem lịch sử commit gần đây' : 'View recent deployments & commits'}
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              <GitCommitHorizontal size={11} />
-              <span className="font-semibold text-[#141414]">main@{latestCommit.shortSha}</span>
-              {latestCommit.date && <span>· {formatRelativeTime(latestCommit.date)}</span>}
-            </button>
-          )}
         </div>
 
         {/* Top Center: Stacked Wordmark + Pill Search */}
-        <div className="flex flex-col items-center gap-3 mx-auto pointer-events-auto">
+        <div
+          ref={headerCenterRef}
+          className="flex flex-col items-center gap-2.5 mx-auto pointer-events-auto transition-opacity duration-300"
+        >
           <button
             type="button"
             onClick={() => {
@@ -968,11 +1007,11 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
               setQuery('')
               toggleLayout('orbit')
             }}
-            className="text-center font-display font-bold text-[24px] sm:text-[26px] leading-[0.86] tracking-[-0.04em] text-[#141414] cursor-pointer hover:opacity-75 transition-opacity"
+            className="text-center font-display font-bold text-[22px] sm:text-[25px] leading-[0.86] tracking-[-0.04em] text-[#141414] cursor-pointer hover:opacity-75 transition-opacity"
           >
-            Folio
+            Canh&apos;s
             <br />
-            Room
+            Folio
           </button>
 
           {/* Search Pill */}
@@ -1188,13 +1227,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
         }`}
         style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
       >
-        <h1 className="font-display font-medium text-[#141414] text-[clamp(38px,5.6vw,88px)] leading-[1.02] tracking-[-0.045em]">
+        <h1 className="font-display font-medium text-[#141414] text-[clamp(34px,5.2vw,82px)] leading-[1.03] tracking-[-0.045em]">
           <span className="folio-line-mask">
-            <span className="block folio-rise">{isVi ? 'Một Kệ Sách cho' : 'One Shelf for'}</span>
+            <span className="block folio-rise">
+              {isVi ? 'Phạm Hữu Cảnh' : 'Pham Huu Canh'}
+            </span>
           </span>
           <span className="folio-line-mask">
             <span className="block folio-rise-delay">
-              {isVi ? 'Mọi' : 'Every'}{' '}
+              {isVi ? 'Code, Hệ Thống &' : 'Code, Systems &'}{' '}
               <span
                 className="folio-mini-wrap pointer-events-auto"
                 onClick={shuffleRing}
@@ -1212,21 +1253,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                   <BookCoverArt book={miniBook} compact />
                 </span>
               </span>{' '}
-              {isVi ? 'Tâm Trí Tò Mò.' : 'Curious Mind.'}
+              {isVi ? 'Sáng Tạo.' : 'Craft.'}
             </span>
           </span>
         </h1>
 
         <p className="mt-4 text-sm sm:text-base text-[#6b675f] max-w-md leading-relaxed">
-          {isVi ? (
-            <>
-              Hồ sơ kỹ sư full-stack của <span className="font-medium text-[#141414]">Phạm Hữu Cảnh</span> — Java, Spring Boot, React &amp; Microservices.
-            </>
-          ) : (
-            <>
-              Full-stack engineering portfolio of <span className="font-medium text-[#141414]">Pham Huu Canh</span> — Java, Spring Boot, React &amp; Microservices.
-            </>
-          )}
+          {isVi
+            ? 'Java Backend · Spring Boot · Microservices · React & TypeScript.'
+            : 'Java Backend · Spring Boot · Microservices · React & TypeScript.'}
         </p>
 
         {/* Primary CTA */}
@@ -1279,12 +1314,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
       {/* BOTTOM CORNERS */}
       <footer
-        className={`fixed bottom-0 inset-x-0 z-30 px-4 sm:px-7 py-4 flex items-center justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
+        className={`fixed bottom-0 inset-x-0 z-20 px-4 sm:px-7 py-4 flex items-center justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
           focusId ? 'opacity-0' : 'opacity-100'
         }`}
       >
         {/* Bottom Left: Utility Links + Hints */}
-        <div className="hidden md:flex items-center gap-3 pointer-events-auto">
+        <div
+          ref={footerLeftRef}
+          className="hidden md:flex items-center gap-2.5 pointer-events-auto transition-opacity duration-300"
+        >
           <button
             type="button"
             onClick={onOpenTerminal}
@@ -1318,7 +1356,10 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
         </div>
 
         {/* Bottom Right (Centered on Mobile): Orbit / Grid Segmented Switch */}
-        <div className="pointer-events-auto mx-auto md:mx-0 inline-flex items-center p-1 rounded-full bg-[#fbfaf6]/90 backdrop-blur-md border border-black/10 shadow-[0_6px_20px_rgba(20,20,20,0.06)]">
+        <div
+          ref={footerRightRef}
+          className="pointer-events-auto mx-auto md:mx-0 inline-flex items-center p-1 rounded-full bg-[#fbfaf6]/90 backdrop-blur-md border border-black/10 shadow-[0_6px_20px_rgba(20,20,20,0.06)] transition-opacity duration-300"
+        >
           <button
             type="button"
             onClick={() => toggleLayout('orbit')}
@@ -1373,29 +1414,74 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
               <X size={18} />
             </motion.button>
 
-            {/* Right / Bottom Side Panel */}
+            {/* Right / Bottom Side Panel (Scrollable for rich long descriptions) */}
             <motion.aside
               key={focusedBook.id}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 16 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed z-40 bottom-16 left-4 right-4 max-h-[48vh] overflow-y-auto md:overflow-visible md:max-h-none md:bottom-auto md:right-8 md:left-[56%] md:top-1/2 md:-translate-y-1/2 max-w-lg rounded-2xl bg-[#f4f1ea]/92 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border border-black/10 md:border-none p-5 md:p-0 shadow-2xl md:shadow-none"
+              className="fixed z-40 bottom-16 left-3 right-3 max-h-[46vh] overflow-y-auto md:max-h-[76vh] md:bottom-auto md:right-8 md:left-[55%] md:top-1/2 md:-translate-y-1/2 max-w-xl rounded-2xl bg-[#f4f1ea]/95 md:bg-[#f4f1ea]/70 backdrop-blur-md border border-black/10 md:border-black/8 p-4 sm:p-6 shadow-2xl md:shadow-none"
             >
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b675f] mb-1.5">
+              <p className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b675f] mb-1">
                 {focusedBook.categoryLabel} · {focusedBook.year} · {focusedBook.edition}
               </p>
 
-              <h2 className="font-display font-semibold text-[clamp(30px,4vw,58px)] leading-[0.98] tracking-[-0.04em] text-[#141414]">
+              <h2 className="font-display font-semibold text-[clamp(26px,3.6vw,50px)] leading-[0.98] tracking-[-0.04em] text-[#141414]">
                 {focusedBook.title}
               </h2>
 
-              <p className="mt-1.5 text-sm text-[#6b675f]">
+              <p className="mt-1 text-xs sm:text-sm text-[#6b675f]">
                 {isVi ? 'bởi' : 'by'} <span className="font-medium text-[#141414]">{focusedBook.author}</span>
               </p>
 
+              {/* Multi-Page Book Flipper Controls */}
+              {focusedBook.pages.length > 1 && (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSampleOpen(true)
+                      setPageIdx((p) => (p - 1 + focusedBook.pages.length) % focusedBook.pages.length)
+                    }}
+                    className="w-7 h-7 rounded-full bg-white border border-black/12 hover:border-black/35 flex items-center justify-center cursor-pointer"
+                    aria-label={isVi ? 'Trang trước' : 'Previous page'}
+                  >
+                    <ArrowLeft size={13} />
+                  </button>
+                  {focusedBook.pages.map((pg, idx) => (
+                    <button
+                      key={pg.label}
+                      type="button"
+                      onClick={() => {
+                        setSampleOpen(true)
+                        setPageIdx(idx)
+                      }}
+                      className={`px-2.5 h-7 rounded-full text-[10px] font-mono font-semibold border transition-colors cursor-pointer ${
+                        pageIdx === idx
+                          ? 'bg-[#141414] text-[#f4f1ea] border-[#141414]'
+                          : 'bg-white/80 text-[#524f49] border-black/10 hover:border-black/30'
+                      }`}
+                    >
+                      p.{idx + 1} {pg.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSampleOpen(true)
+                      setPageIdx((p) => (p + 1) % focusedBook.pages.length)
+                    }}
+                    className="w-7 h-7 rounded-full bg-white border border-black/12 hover:border-black/35 flex items-center justify-center cursor-pointer"
+                    aria-label={isVi ? 'Trang sau' : 'Next page'}
+                  >
+                    <ArrowRight size={13} />
+                  </button>
+                </div>
+              )}
+
               {/* Hairline Meta Row */}
-              <div className="mt-4 py-3 border-y border-black/10 grid grid-cols-3 gap-3">
+              <div className="mt-3.5 py-2.5 border-y border-black/10 grid grid-cols-3 gap-3">
                 {[focusedBook.metaA, focusedBook.metaB, focusedBook.metaC].map((m) => (
                   <div key={m.label}>
                     <span className="block font-mono text-[10px] uppercase tracking-wider text-[#86827a]">
@@ -1408,16 +1494,28 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                 ))}
               </div>
 
-              <p className="mt-4 text-xs sm:text-sm text-[#3f3c37] leading-relaxed hidden sm:block">
-                {focusedBook.note}
-              </p>
+              {/* Long Detailed Project Story */}
+              <div className="mt-3.5 space-y-2.5 text-xs sm:text-[13.5px] text-[#35322d] leading-relaxed">
+                {focusedBook.longDescription.map((para, pIdx) => (
+                  <p key={pIdx}>{para}</p>
+                ))}
+              </div>
 
-              {/* Compact Tags */}
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {focusedBook.tags.slice(0, 6).map((tag) => (
+              {/* Detailed Engineering Highlights */}
+              {focusedBook.bullets.length > 0 && (
+                <ul className="mt-3.5 space-y-1.5 pl-4 list-disc text-xs text-[#3f3c37] leading-relaxed">
+                  {focusedBook.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx}>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+
+              {/* Tags */}
+              <div className="mt-3.5 flex flex-wrap gap-1.5">
+                {focusedBook.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/5 text-[#3f3c37]"
+                    className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/6 text-[#2c2a26]"
                   >
                     {tag}
                   </span>
@@ -1562,70 +1660,6 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
               </button>
             </div>
           </>
-        )}
-      </AnimatePresence>
-
-      {/* COMMIT HISTORY MODAL */}
-      <AnimatePresence>
-        {commitsOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setCommitsOpen(false)}
-              className="fixed inset-0 bg-[#141414]/45 backdrop-blur-xs"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              className="relative z-10 w-full max-w-md rounded-2xl bg-[#fbfaf6] border border-black/12 shadow-2xl overflow-hidden"
-            >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-black/10">
-                <div>
-                  <h3 className="font-display font-bold text-base text-[#141414]">Recent Commits</h3>
-                  <p className="text-[11px] font-mono text-[#6b675f]">
-                    main · {isLive ? 'LIVE SYNC' : 'BUILD SNAPSHOT'}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setCommitsOpen(false)}
-                  className="w-8 h-8 rounded-full hover:bg-black/5 flex items-center justify-center cursor-pointer"
-                  aria-label="Close commit history"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-              <div className="p-4 space-y-2 max-h-[60vh] overflow-y-auto">
-                {commits.map((c) => (
-                  <a
-                    key={c.sha}
-                    href={c.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-start justify-between gap-3 p-3 rounded-xl bg-white border border-black/8 hover:border-black/25 transition-colors"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#141414] text-[#f4f1ea]">
-                          {c.shortSha}
-                        </span>
-                        {c.date && (
-                          <span className="text-[10px] font-mono text-[#86827a]">
-                            {formatRelativeTime(c.date)}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs font-medium text-[#141414] truncate">{c.message}</p>
-                    </div>
-                    <ExternalLink size={13} className="text-[#86827a] shrink-0 mt-1" />
-                  </a>
-                ))}
-              </div>
-            </motion.div>
-          </div>
         )}
       </AnimatePresence>
 
