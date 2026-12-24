@@ -117,7 +117,7 @@ export function getFolioBooks(lang: Lang): FolioBook[] {
       bullets: [
         `${PROFILE_DATA.education.school[lang]} — ${PROFILE_DATA.education.major[lang]}`,
         `${isVi ? 'Ngày sinh' : 'DOB'}: ${PROFILE_DATA.dob} · ${PROFILE_DATA.address[lang]}`,
-        `${isVi ? 'Liên hệ' : 'Contact'}: ${PROFILE_DATA.phone} · ${PROFILE_DATA.email}`,
+        `Email: ${PROFILE_DATA.email} · GitHub: @canhhocit`,
       ],
       pages: isVi
         ? [
@@ -140,7 +140,7 @@ export function getFolioBooks(lang: Lang): FolioBook[] {
             {
               label: 'Thông tin',
               heading: 'Liên hệ nhanh',
-              body: `${PROFILE_DATA.email}\nSĐT: ${PROFILE_DATA.phone}\nĐịa chỉ: ${PROFILE_DATA.address.vi}`,
+              body: `${PROFILE_DATA.email}\nGitHub: github.com/canhhocit\nĐịa chỉ: ${PROFILE_DATA.address.vi}`,
             },
           ]
         : [
@@ -163,7 +163,7 @@ export function getFolioBooks(lang: Lang): FolioBook[] {
             {
               label: 'Info',
               heading: 'Quick Contact',
-              body: `${PROFILE_DATA.email}\nPhone: ${PROFILE_DATA.phone}\nBase: ${PROFILE_DATA.address.en}`,
+              body: `${PROFILE_DATA.email}\nGitHub: github.com/canhhocit\nBase: ${PROFILE_DATA.address.en}`,
             },
           ],
       tags: ['Java', 'Spring Boot', 'React', 'TypeScript', 'UTT 2023–2027'],
@@ -831,12 +831,12 @@ export function getFolioBooks(lang: Lang): FolioBook[] {
       id: 'direct-mail',
       index: 10,
       title: isVi ? 'Liên hệ' : 'Contact',
-      author: PROFILE_DATA.phone,
+      author: 'Email · LinkedIn',
       category: 'Connect',
       categoryLabel: cl.Connect,
       year: '2026',
       metaA: { label: 'Email', value: 'Direct' },
-      metaB: { label: isVi ? 'Điện thoại' : 'Phone', value: PROFILE_DATA.phone },
+      metaB: { label: 'LinkedIn', value: 'Available' },
       metaC: { label: isVi ? 'Trạng thái' : 'Status', value: isVi ? 'Sẵn sàng' : 'Open' },
       coverBg: '#f0491f',
       coverInk: '#141414',
@@ -853,32 +853,38 @@ export function getFolioBooks(lang: Lang): FolioBook[] {
       longDescription: isVi
         ? [
             `Email trực tiếp: ${PROFILE_DATA.email}`,
-            `Số điện thoại / Zalo: ${PROFILE_DATA.phone}`,
-            `Địa chỉ: ${PROFILE_DATA.address.vi}`,
+            `GitHub: ${PROFILE_DATA.github}`,
+            `Địa chỉ: ${PROFILE_DATA.address.vi} (SĐT được bảo vệ trong CV Builder bằng mật khẩu).`,
           ]
         : [
             `Direct email: ${PROFILE_DATA.email}`,
-            `Phone: ${PROFILE_DATA.phone}`,
-            `Location: ${PROFILE_DATA.address.en}`,
+            `GitHub: ${PROFILE_DATA.github}`,
+            `Location: ${PROFILE_DATA.address.en} (Phone number is available inside the password-protected CV Builder).`,
           ],
       bullets: [
         `Email: ${PROFILE_DATA.email}`,
-        `${isVi ? 'SĐT' : 'Phone'}: ${PROFILE_DATA.phone}`,
+        `LinkedIn: ${isVi ? 'Phạm Hữu Cảnh' : 'Pham Huu Canh'}`,
         `GitHub: ${PROFILE_DATA.github}`,
       ],
       pages: [
         {
           label: 'Email',
-          heading: 'Gửi thư nhanh',
-          body: `${PROFILE_DATA.email} — Phản hồi sớm nhất có thể về cơ hội thực tập, việc làm và cộng tác.`,
+          heading: isVi ? 'Gửi thư nhanh' : 'Direct Email',
+          body: `${PROFILE_DATA.email} — ${
+            isVi
+              ? 'Phản hồi sớm nhất có thể về cơ hội thực tập, việc làm và cộng tác.'
+              : 'Quickest way to reach me about internships, roles, and collaborations.'
+          }`,
         },
         {
-          label: 'Phone',
-          heading: PROFILE_DATA.phone,
-          body: `Địa chỉ: ${PROFILE_DATA.address[lang]}. Kết nối LinkedIn hoặc GitHub @canhhocit.`,
+          label: 'Social',
+          heading: 'GitHub & LinkedIn',
+          body: isVi
+            ? `GitHub: github.com/canhhocit\nĐịa chỉ: ${PROFILE_DATA.address.vi}\n(SĐT chỉ mở trong CV Builder)`
+            : `GitHub: github.com/canhhocit\nBase: ${PROFILE_DATA.address.en}\n(Phone available in CV Builder)`,
         },
       ],
-      tags: ['Email', 'Phone', 'LinkedIn', 'GitHub'],
+      tags: ['Email', 'LinkedIn', 'GitHub', 'Opportunities'],
       liveUrl: PROFILE_DATA.linkedin,
       actionType: 'email',
       coverStyle: 'bars',

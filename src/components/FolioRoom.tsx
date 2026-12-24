@@ -482,8 +482,8 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       cachedH = window.innerHeight
       const isMob = cachedW < 760
       lut = buildSuperellipseLUT(
-        isMob ? cachedW * 0.49 : cachedW * 0.42,
-        isMob ? cachedH * 0.42 : cachedH * 0.43
+        isMob ? cachedW * 0.44 : cachedW * 0.43,
+        isMob ? cachedH * 0.34 : cachedH * 0.33
       )
     }
 
@@ -498,7 +498,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       const W = cachedW
       const H = cachedH
       const isMob = W < 760
-      const BW = isMob ? Math.min(W * 0.29, 132) : Math.max(128, Math.min(W * 0.122, 210))
+      const BW = isMob ? Math.min(W * 0.25, 118) : Math.max(118, Math.min(W * 0.105, 178))
       const BH = BW * 1.327
       const BD = BW * 0.085
 
@@ -607,11 +607,18 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
           const depth = 0.6 + book.seed * 0.8
 
           tx = W / 2 + pos.x
-          ty = H * 0.52 + pos.y
+          ty = H * 0.565 + pos.y
 
-          // Subtle bob, sway & parallax (keep full bold book size)
-          tx += (mx - 0.5) * -32 * depth
-          ty += (my - 0.5) * -22 * depth + Math.sin(elapsed * 0.72 + i * 1.7) * 5
+          // Gentle top clearance so books never cover the wordmark & search bar
+          if (pos.y < -H * 0.12) {
+            const topBand = Math.min(1, (-pos.y - H * 0.12) / (H * 0.2))
+            ty += topBand * (H * 0.055)
+            ts *= 1 - topBand * 0.16
+          }
+
+          // Subtle bob, sway & parallax
+          tx += (mx - 0.5) * -28 * depth
+          ty += (my - 0.5) * -18 * depth + Math.sin(elapsed * 0.72 + i * 1.7) * 4
           trz = book.baseTilt + st.extraTilt + Math.sin(elapsed * 0.5 + i * 1.3) * 2.2
           trx = (my - 0.5) * -16
           try_ = (mx - 0.5) * 22
@@ -833,6 +840,11 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   }
 
   const handleBookPointerDown = (index: number, e: React.PointerEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement
+    if (focusIdRef.current === booksRef.current[index].id && target.closest('.folio-leaf')) {
+      e.stopPropagation()
+      return
+    }
     e.stopPropagation()
     dragRef.current = {
       type: 'book',
@@ -895,42 +907,88 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
             />
 
             <div className="folio-b3d">
-              {/* Multi-page inner sheet (visible when cover opens) */}
+              {/* Real 3D Turning Page Leaves Stack (click right page to turn forward, left page to go back) */}
               <div className="folio-page1">
-                {(() => {
-                  const activePageIdx =
-                    focusId === book.id ? Math.min(pageIdx, book.pages.length - 1) : 0
-                  const pg = book.pages[activePageIdx]
-                  const totalPages = book.pages.length
+                {book.pages.map((pg, lIdx) => {
+                  const isFocusedBook = focusId === book.id
+                  const isTurned = isFocusedBook && lIdx < pageIdx
+                  const total = book.pages.length
+                  const zOffset = isTurned ? lIdx * 0.3 : (total - lIdx) * 0.35
+
                   return (
-                    <>
-                      <div className="overflow-hidden">
-                        <span className="block font-mono uppercase tracking-[0.12em] text-[#86827a] text-[calc(var(--bw)*0.044)]">
-                          {book.categoryLabel} · {pg.label}
-                        </span>
-                        <h4 className="font-display font-bold leading-[1.06] tracking-tight mt-1 text-[calc(var(--bw)*0.095)]">
-                          {pg.heading}
-                        </h4>
-                        <p className="mt-2 leading-[1.45] text-[#3a3732] text-[calc(var(--bw)*0.052)] whitespace-pre-line">
-                          {pg.body}
-                        </p>
-                        {pg.bullets && pg.bullets.length > 0 && (
-                          <ul className="mt-2 space-y-1 pl-3 list-disc text-[calc(var(--bw)*0.046)] text-[#45423d] leading-snug">
-                            {pg.bullets.map((item, bIdx) => (
-                              <li key={bIdx}>{item}</li>
-                            ))}
-                          </ul>
-                        )}
+                    <div
+                      key={pg.label}
+                      className={`folio-leaf ${isTurned ? 'is-turned' : ''}`}
+                      style={{
+                        transform: isTurned
+                          ? `translateZ(${zOffset}px) rotateY(-156deg)`
+                          : `translateZ(${zOffset}px) rotateY(0deg)`,
+                        zIndex: isTurned ? lIdx + 1 : total - lIdx + 1,
+                      }}
+                      onClick={(e) => {
+                        if (!isFocusedBook || !sampleOpen) return
+                        e.stopPropagation()
+                        if (isTurned) {
+                          setPageIdx(Math.max(0, lIdx))
+                        } else if (lIdx < total - 1) {
+                          setPageIdx(lIdx + 1)
+                        } else {
+                          setPageIdx(0)
+                        }
+                      }}
+                      title={
+                        isFocusedBook && sampleOpen
+                          ? isTurned
+                            ? isVi
+                              ? 'Bấm để lật lại trang trước'
+                              : 'Click to turn back'
+                            : isVi
+                              ? 'Bấm để lật trang tiếp'
+                              : 'Click to turn page'
+                          : undefined
+                      }
+                    >
+                      {/* Front face of leaf */}
+                      <div className="folio-leaf-front">
+                        <div className="overflow-hidden">
+                          <span className="block font-mono uppercase tracking-[0.12em] text-[#86827a] text-[calc(var(--bw)*0.044)]">
+                            {book.categoryLabel} · {pg.label}
+                          </span>
+                          <h4 className="font-display font-bold leading-[1.06] tracking-tight mt-1 text-[calc(var(--bw)*0.095)]">
+                            {pg.heading}
+                          </h4>
+                          <p className="mt-2 leading-[1.45] text-[#3a3732] text-[calc(var(--bw)*0.052)] whitespace-pre-line">
+                            {pg.body}
+                          </p>
+                          {pg.bullets && pg.bullets.length > 0 && (
+                            <ul className="mt-2 space-y-1 pl-3 list-disc text-[calc(var(--bw)*0.046)] text-[#45423d] leading-snug">
+                              {pg.bullets.map((item, bIdx) => (
+                                <li key={bIdx}>{item}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                        <div className="pt-2 border-t border-black/10 flex items-center justify-between font-mono text-[calc(var(--bw)*0.042)] text-[#6b675f]">
+                          <span className="truncate">{book.title}</span>
+                          <span>
+                            p.{String(lIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                          </span>
+                        </div>
                       </div>
-                      <div className="pt-2 border-t border-black/10 flex items-center justify-between font-mono text-[calc(var(--bw)*0.042)] text-[#6b675f]">
-                        <span className="truncate">{book.title}</span>
-                        <span>
-                          p.{String(activePageIdx + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
+
+                      {/* Reverse face of leaf (visible after turning left) */}
+                      <div className="folio-leaf-back">
+                        <span className="block font-mono uppercase tracking-[0.14em] text-[#86827a] text-[calc(var(--bw)*0.042)]">
+                          {book.edition}
                         </span>
+                        <div className="mt-auto pt-2 border-t border-black/10 flex items-center justify-between font-mono text-[calc(var(--bw)*0.042)] text-[#86827a]">
+                          <span>← {isVi ? 'Lật lại' : 'Back'}</span>
+                          <span>p.{String(lIdx + 1).padStart(2, '0')}</span>
+                        </div>
                       </div>
-                    </>
+                    </div>
                   )
-                })()}
+                })}
               </div>
 
               {/* Front Cover + Reverse Endpaper */}
@@ -977,7 +1035,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
       {/* TOP BAR */}
       <header
-        className={`fixed top-0 inset-x-0 z-20 px-4 sm:px-7 py-4 flex items-start justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
+        className={`fixed top-0 inset-x-0 z-30 px-4 sm:px-7 py-3.5 flex items-start justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
           focusId ? 'opacity-0' : 'opacity-100'
         }`}
       >
@@ -1314,7 +1372,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
       {/* BOTTOM CORNERS */}
       <footer
-        className={`fixed bottom-0 inset-x-0 z-20 px-4 sm:px-7 py-4 flex items-center justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
+        className={`fixed bottom-0 inset-x-0 z-30 px-4 sm:px-7 py-3.5 flex items-center justify-between gap-4 pointer-events-none transition-opacity duration-300 ${
           focusId ? 'opacity-0' : 'opacity-100'
         }`}
       >

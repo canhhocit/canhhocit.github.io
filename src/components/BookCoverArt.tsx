@@ -175,14 +175,19 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({ book, compact = fals
       <div className="relative z-10 my-auto min-w-0">
         {!compact && (
           <h3
-            className="font-display font-bold leading-[0.94] tracking-[-0.04em] break-words"
+            className="font-display font-bold leading-[0.95] tracking-[-0.04em]"
             style={{
               fontSize:
-                title.length > 11
-                  ? '0.92em'
-                  : title.length > 8
-                    ? '1.06em'
-                    : '1.28em',
+                title.includes(' ')
+                  ? title.length > 10
+                    ? '0.95em'
+                    : '1.12em'
+                  : title.length >= 9
+                    ? '0.82em'
+                    : title.length >= 7
+                      ? '0.98em'
+                      : '1.22em',
+              whiteSpace: title.includes(' ') ? 'normal' : 'nowrap',
               color: coverStyle === 'signal' ? '#141414' : coverInk,
             }}
           >
