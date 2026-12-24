@@ -885,6 +885,7 @@ export function getFolioBooks(lang: Lang): FolioBook[] {
         },
       ],
       tags: ['Email', 'LinkedIn', 'GitHub', 'Opportunities'],
+      githubUrl: PROFILE_DATA.github,
       liveUrl: PROFILE_DATA.linkedin,
       actionType: 'email',
       coverStyle: 'bars',

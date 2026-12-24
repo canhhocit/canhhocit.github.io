@@ -1626,7 +1626,11 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                     className="h-10 px-3.5 rounded-full bg-[#fbfaf6] border border-black/15 hover:border-black/40 text-xs font-semibold text-[#141414] inline-flex items-center gap-1.5"
                   >
                     <GithubIcon size={13} />
-                    <span>Source</span>
+                    <span>
+                      {focusedBook.actionType === 'email' || focusedBook.actionType === 'github'
+                        ? 'GitHub'
+                        : 'Source'}
+                    </span>
                     <ExternalLink size={11} />
                   </a>
                 )}
