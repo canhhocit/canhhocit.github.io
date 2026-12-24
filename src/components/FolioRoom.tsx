@@ -907,13 +907,16 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
             />
 
             <div className="folio-b3d">
-              {/* Real 3D Turning Page Leaves Stack (click right page to turn forward, left page to go back) */}
-              <div className="folio-page1">
+              {/* Real 3D Turning Page Leaves Stack (only raised when book is open; never pokes through closed cover) */}
+              <div
+                className="folio-page1"
+                style={{ visibility: focusId === book.id ? 'visible' : 'hidden' }}
+              >
                 {book.pages.map((pg, lIdx) => {
                   const isFocusedBook = focusId === book.id
                   const isTurned = isFocusedBook && lIdx < pageIdx
                   const total = book.pages.length
-                  const zOffset = isTurned ? lIdx * 0.3 : (total - lIdx) * 0.35
+                  const zOffset = isTurned ? lIdx * 0.12 : (total - lIdx) * 0.12
 
                   return (
                     <div

@@ -195,7 +195,7 @@
   height: calc(var(--bh) - 4px);
   margin-left: calc((var(--bw) - 3px) / -2);
   margin-top: calc((var(--bh) - 4px) / -2);
-  transform: translateZ(calc(var(--bd) / 2 - 1.5px));
+  transform: translateZ(calc(var(--bd) / 2 - 3px));
   transform-style: preserve-3d;
   background: #fbf8f1;
   border-radius: 1px 4px 4px 1px;
