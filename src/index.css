@@ -349,92 +349,303 @@
   padding: 0 2px;
 }
 
-/* Printable resume (preserved intact) */
+/* Printable resume & live CV preview (exact PDF form, 1-page A4, zero browser header/footer) */
 .print-resume {
   display: none;
+}
+
+.cv-preview-frame {
+  width: 210mm;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cv-preview-sheet,
+.print-resume {
+  box-sizing: border-box;
+  width: 100%;
+  background: #ffffff;
+  color: #111111;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 9.2pt;
+  line-height: 1.36;
+  padding: 11mm 13mm;
+}
+
+.cv-preview-sheet {
+  min-height: 297mm;
+}
+
+.cv-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.cv-avatar-wrap {
+  width: 29mm;
+  height: 36mm;
+  flex-shrink: 0;
+  border: 1px solid #d1d5db;
+  overflow: hidden;
+  background: #f3f4f6;
+}
+
+.cv-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.cv-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.cv-name {
+  margin: 0;
+  font-family: "Inter Tight", Arial, sans-serif;
+  font-size: 20pt;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.1;
+}
+
+.cv-role {
+  margin: 2px 0 7px;
+  font-size: 11pt;
+  font-weight: 500;
+  color: #374151;
+}
+
+.cv-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5px;
+  font-size: 8.8pt;
+  color: #1f2937;
+}
+
+.cv-info-grid p {
+  margin: 0;
+}
+
+.cv-info-grid a {
+  color: #111111;
+  text-decoration: none;
+}
+
+.cv-section {
+  margin-top: 10px;
+}
+
+.cv-section-title {
+  margin: 0 0 6px;
+  padding-bottom: 2.5px;
+  border-bottom: 1.5px solid #111111;
+  font-family: "Inter Tight", Arial, sans-serif;
+  font-size: 10.5pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111111;
+  text-transform: uppercase;
+}
+
+.cv-summary {
+  margin: 0;
+  text-align: justify;
+  color: #1f2937;
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: 27mm 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.cv-row-left {
+  font-size: 8.6pt;
+  color: #111111;
+}
+
+.cv-row-right {
+  min-width: 0;
+  color: #1f2937;
+}
+
+.cv-row-right p {
+  margin: 0 0 2px;
+}
+
+.cv-strong {
+  font-weight: 700;
+  color: #111111;
+}
+
+.cv-skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cv-skill-row {
+  padding-bottom: 2.5px;
+  border-bottom: 0.5px solid #e5e7eb;
+}
+
+.cv-skill-row:last-child {
+  border-bottom: none;
+}
+
+.cv-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cv-project-row {
+  break-inside: avoid;
+}
+
+.cv-project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cv-project-title {
+  font-size: 9.4pt;
+  font-weight: 700;
+  color: #111111;
+}
+
+.cv-project-role {
+  font-size: 7.8pt;
+  color: #4b5563;
+  white-space: nowrap;
+}
+
+.cv-project-tech {
+  font-size: 8.2pt;
+  color: #1f2937;
+  margin: 1.5px 0 3px !important;
+}
+
+.cv-bullets {
+  margin: 0;
+  padding-left: 14px;
+  font-size: 8.5pt;
+  line-height: 1.32;
+}
+
+.cv-bullets li {
+  margin-bottom: 1.5px;
+}
+
+.cv-project-link {
+  font-size: 8pt;
+  color: #1d4ed8;
+  margin-top: 2px !important;
+}
+
+/* Compact modes to keep 4-6 projects strictly on 1 A4 page */
+.cv-compact {
+  font-size: 8.4pt;
+  line-height: 1.28;
+  padding: 8.5mm 11mm;
+}
+
+.cv-compact .cv-header {
+  margin-bottom: 8px;
+}
+
+.cv-compact .cv-avatar-wrap {
+  width: 24mm;
+  height: 30mm;
+}
+
+.cv-compact .cv-section {
+  margin-top: 7px;
+}
+
+.cv-compact .cv-projects-list {
+  gap: 5.5px;
+}
+
+.cv-super-compact {
+  font-size: 7.9pt;
+  line-height: 1.24;
+  padding: 7mm 10mm;
+}
+
+.cv-super-compact .cv-header {
+  margin-bottom: 6px;
+}
+
+.cv-super-compact .cv-avatar-wrap {
+  width: 21mm;
+  height: 27mm;
+}
+
+.cv-super-compact .cv-section {
+  margin-top: 5.5px;
+}
+
+.cv-super-compact .cv-section-title {
+  margin-bottom: 3.5px;
+  font-size: 9.2pt;
+}
+
+.cv-super-compact .cv-projects-list {
+  gap: 4px;
+}
+
+.cv-super-compact .cv-bullets {
+  font-size: 7.6pt;
+  line-height: 1.22;
 }
 
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 0;
   }
 
   html,
   body,
   #root {
-    height: auto !important;
-    overflow: visible !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
     background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   body::before {
     display: none !important;
   }
 
-  body > #root > .app-shell {
+  body > #root > *:not(.print-resume) {
     display: none !important;
   }
 
   .print-resume {
     display: block !important;
-    color: #111827;
-    font-family: "Inter", Arial, sans-serif;
-    font-size: 10.5pt;
-    line-height: 1.4;
-    padding: 0;
-  }
-
-  .print-resume header {
-    border-bottom: 2px solid #141414;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-  }
-
-  .print-resume h1 {
-    font-family: "Inter Tight", Arial, sans-serif;
-    font-size: 24pt;
-    margin: 0;
-  }
-
-  .print-resume .print-title {
-    color: #1d4ed8;
-    font-size: 13pt;
-    font-weight: 700;
-  }
-
-  .print-resume section {
-    break-inside: avoid;
-    margin-top: 9px;
-  }
-
-  .print-resume h2 {
-    color: #141414;
-    font-family: "Inter Tight", Arial, sans-serif;
-    font-size: 11.5pt;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    border-bottom: 1px solid #cbd5e1;
-    margin: 6px 0;
-    padding-bottom: 3px;
-  }
-
-  .print-resume p {
-    margin: 3px 0;
-  }
-
-  .print-entry {
-    margin: 6px 0;
-  }
-
-  .print-entry-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .print-tags {
-    color: #475569;
-    font-size: 9pt;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
   }
 }

@@ -1,14 +1,32 @@
 import { useState, useEffect } from 'react'
+import { LanguageProvider } from './contexts/LanguageContext'
+import { useLanguage } from './contexts/useLanguage'
 import { FolioRoom } from './components/FolioRoom'
 import { SupportModal } from './components/SupportModal'
 import { DevTerminal } from './components/DevTerminal'
 import { MiniGameModal } from './components/MiniGameModal'
-import { PrintResume } from './components/PrintResume'
+import { PrintResume, type CvPrintOptions } from './components/PrintResume'
+import { CvBuilderModal } from './components/CvBuilderModal'
+import { CV_PROJECTS } from './data/resumeData'
 
-export default function App() {
+function AppShell() {
+  const { lang } = useLanguage()
   const [isSupportOpen, setIsSupportOpen] = useState(false)
   const [isTerminalOpen, setIsTerminalOpen] = useState(false)
   const [isGameOpen, setIsGameOpen] = useState(false)
+  const [isCvOpen, setIsCvOpen] = useState(false)
+
+  const [cvOptions, setCvOptions] = useState<CvPrintOptions>({
+    lang: 'en',
+    selectedIds: CV_PROJECTS.filter((p) => p.defaultSelected).map((p) => p.id),
+    showAvatar: true,
+    showDob: true,
+  })
+
+  const openCvBuilder = () => {
+    setCvOptions((prev) => ({ ...prev, lang }))
+    setIsCvOpen(true)
+  }
 
   // Keyboard shortcut Ctrl+K / Cmd+K to open DevTerminal
   useEffect(() => {
@@ -29,6 +47,7 @@ export default function App() {
         onOpenSupport={() => setIsSupportOpen(true)}
         onOpenTerminal={() => setIsTerminalOpen(true)}
         onOpenGame={() => setIsGameOpen(true)}
+        onOpenCvBuilder={openCvBuilder}
       />
 
       {/* Modals */}
@@ -46,7 +65,22 @@ export default function App() {
         }}
       />
       <MiniGameModal isOpen={isGameOpen} onClose={() => setIsGameOpen(false)} />
-      <PrintResume />
+      <CvBuilderModal
+        isOpen={isCvOpen}
+        onClose={() => setIsCvOpen(false)}
+        options={cvOptions}
+        onChangeOptions={setCvOptions}
+        uiLang={lang}
+      />
+      <PrintResume options={cvOptions} />
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppShell />
+    </LanguageProvider>
   )
 }

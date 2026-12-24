@@ -19,16 +19,24 @@ import {
   Terminal,
   X,
 } from 'lucide-react'
-import { FOLIO_BOOKS, FOLIO_CATEGORIES, type FolioBook, type FolioCategory } from '../data/folioBooks'
+import {
+  CATEGORY_LABELS,
+  FOLIO_CATEGORIES,
+  getFolioBooks,
+  type FolioBook,
+  type FolioCategory,
+} from '../data/folioBooks'
 import { BookCoverArt } from './BookCoverArt'
 import { GithubIcon } from './BrandIcons'
-import { CONTACT_DATA } from '../data/portfolio'
+import { PROFILE_DATA } from '../data/resumeData'
 import { useGitCommits, formatRelativeTime } from '../hooks/useGitCommits'
+import { useLanguage } from '../contexts/useLanguage'
 
 interface FolioRoomProps {
   onOpenSupport: () => void
   onOpenTerminal: () => void
   onOpenGame: () => void
+  onOpenCvBuilder: () => void
 }
 
 interface SpringProp {
@@ -56,7 +64,10 @@ interface ArcPoint {
   s: number
 }
 
-const THROW_TOASTS = ['Nice throw.', 'It always comes back.', 'Gravity: optional.']
+const THROW_TOASTS = {
+  en: ['Nice throw.', 'It always comes back.', 'Gravity: optional.'],
+  vi: ['Ném đẹp đấy!', 'Sách luôn bay về chỗ cũ.', 'Trọng lực: tùy chọn.'],
+}
 const SHELF_KEY = 'folio-room-shelf-v1'
 
 const normalizeText = (value: string) =>
@@ -129,7 +140,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   onOpenSupport,
   onOpenTerminal,
   onOpenGame,
+  onOpenCvBuilder,
 }) => {
+  const { lang, setLang } = useLanguage()
+  const isVi = lang === 'vi'
+  const books = useMemo(() => getFolioBooks(lang), [lang])
+  const booksRef = useRef(books)
+  useEffect(() => {
+    booksRef.current = books
+  }, [books])
   const { commits, latestCommit, isLive } = useGitCommits()
 
   const [layout, setLayout] = useState<'orbit' | 'grid'>('orbit')
@@ -170,7 +189,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   const layoutRef = useRef(layout)
   const focusIdRef = useRef(focusId)
   const sampleOpenRef = useRef(sampleOpen)
-  const activeIdsRef = useRef<Set<string>>(new Set(FOLIO_BOOKS.map((b) => b.id)))
+  const activeIdsRef = useRef<Set<string>>(new Set(books.map((b) => b.id)))
   const pointerRef = useRef({ mx: 0.5, my: 0.5, px: -9999, py: -9999 })
   const phaseRef = useRef({ value: 0, v: 0 })
   const hoverIdRef = useRef<string | null>(null)
@@ -188,7 +207,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   } | null>(null)
 
   const statesRef = useRef<BookState[]>(
-    FOLIO_BOOKS.map((b) => ({
+    books.map((b) => ({
       x: { p: window.innerWidth / 2, v: 0 },
       y: { p: window.innerHeight * 0.52, v: 0 },
       z: { p: -80, v: 0 },
@@ -212,25 +231,31 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   // Active books based on search + category chip
   const filteredBooks = useMemo(() => {
     const nq = normalizeText(query.trim())
-    return FOLIO_BOOKS.filter((book) => {
+    return books.filter((book) => {
       if (activeCategory && book.category !== activeCategory) return false
       if (!nq) return true
-      const haystack = normalizeText(`${book.title} ${book.author} ${book.category} ${book.tags.join(' ')}`)
+      const haystack = normalizeText(
+        `${book.title} ${book.author} ${book.category} ${book.categoryLabel} ${book.tags.join(' ')}`
+      )
       return haystack.includes(nq)
     })
-  }, [activeCategory, query])
+  }, [books, activeCategory, query])
 
   const searchResults = useMemo(() => {
     const nq = normalizeText(query.trim())
     if (!nq) return []
-    return FOLIO_BOOKS.filter((book) =>
-      normalizeText(`${book.title} ${book.author} ${book.category} ${book.tags.join(' ')}`).includes(nq)
-    ).slice(0, 6)
-  }, [query])
+    return books
+      .filter((book) =>
+        normalizeText(
+          `${book.title} ${book.author} ${book.category} ${book.categoryLabel} ${book.tags.join(' ')}`
+        ).includes(nq)
+      )
+      .slice(0, 6)
+  }, [books, query])
 
   const focusedBook = useMemo(
-    () => (focusId ? FOLIO_BOOKS.find((b) => b.id === focusId) ?? null : null),
-    [focusId]
+    () => (focusId ? books.find((b) => b.id === focusId) ?? null : null),
+    [books, focusId]
   )
 
   const categoryCounts = useMemo(() => {
@@ -240,11 +265,11 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       Journey: 0,
       Connect: 0,
     }
-    FOLIO_BOOKS.forEach((b) => {
+    books.forEach((b) => {
       map[b.category] += 1
     })
     return map
-  }, [])
+  }, [books])
 
   // Sync refs
   useEffect(() => {
@@ -268,7 +293,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
     const timer = window.setInterval(() => {
       setMiniFlip((f) => f + 180)
       window.setTimeout(() => {
-        setMiniIndex((idx) => (idx + 1) % FOLIO_BOOKS.length)
+        setMiniIndex((idx) => (idx + 1) % booksRef.current.length)
       }, 280)
     }, 2600)
     return () => window.clearInterval(timer)
@@ -276,7 +301,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
   // Release intro stagger
   useEffect(() => {
-    const timers = FOLIO_BOOKS.map((_, i) =>
+    const timers = booksRef.current.map((_, i) =>
       window.setTimeout(() => {
         statesRef.current[i].released = true
       }, 240 + i * 65)
@@ -306,11 +331,11 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
   const navigateBook = useCallback(
     (delta: number) => {
       if (!focusId) return
-      const idx = FOLIO_BOOKS.findIndex((b) => b.id === focusId)
-      const next = FOLIO_BOOKS[(idx + delta + FOLIO_BOOKS.length) % FOLIO_BOOKS.length]
+      const idx = books.findIndex((b) => b.id === focusId)
+      const next = books[(idx + delta + books.length) % books.length]
       openBook(next.id)
     },
-    [focusId, openBook]
+    [books, focusId, openBook]
   )
 
   // Keyboard shortcuts ('/', Escape, Arrows)
@@ -361,8 +386,8 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       st.rz.v += (Math.random() - 0.5) * 360
       st.z.v += 260 + Math.random() * 180
     })
-    showToast('Shelf shuffled')
-  }, [showToast])
+    showToast(isVi ? 'Đã xáo trộn kệ sách' : 'Shelf shuffled')
+  }, [isVi, showToast])
 
   // Add to shelf with flying cover clone animation
   const toggleSaveBook = useCallback(
@@ -376,7 +401,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
         } catch {
           // ignore
         }
-        showToast('Removed from shelf')
+        showToast(isVi ? 'Đã bỏ khỏi kệ' : 'Removed from shelf')
         return
       }
 
@@ -426,19 +451,19 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
       setShelfBump(true)
       window.setTimeout(() => setShelfBump(false), 380)
-      showToast('Added to My Shelf')
+      showToast(isVi ? 'Đã thêm vào Kệ của tôi' : 'Added to My Shelf')
     },
-    [savedIds, showToast]
+    [isVi, savedIds, showToast]
   )
 
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(CONTACT_DATA.email)
+      await navigator.clipboard.writeText(PROFILE_DATA.email)
       setCopiedEmail(true)
-      showToast('Email copied')
+      showToast(isVi ? 'Đã sao chép email' : 'Email copied')
       window.setTimeout(() => setCopiedEmail(false), 2000)
     } catch {
-      showToast('Could not copy email')
+      showToast(isVi ? 'Không thể sao chép' : 'Could not copy email')
     }
   }
 
@@ -495,7 +520,8 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
         phaseRef.current.v *= 0.9
       }
 
-      const activeList = FOLIO_BOOKS.filter((b) => activeSet.has(b.id))
+      const curBooks = booksRef.current
+      const activeList = curBooks.filter((b) => activeSet.has(b.id))
       const activeCount = Math.max(1, activeList.length)
       const cols = isMob ? 3 : 6
       const substeps = 4
@@ -503,7 +529,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
       const depthOrder: { idx: number; z: number }[] = []
 
-      FOLIO_BOOKS.forEach((book, i) => {
+      curBooks.forEach((book, i) => {
         const st = statesRef.current[i]
         const isActive = activeSet.has(book.id)
         const isFocused = curFocus === book.id
@@ -752,7 +778,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
     }
 
     if (drag.type === 'book') {
-      const book = FOLIO_BOOKS[drag.bookIndex]
+      const book = booksRef.current[drag.bookIndex]
       const st = statesRef.current[drag.bookIndex]
       if (!drag.moved) {
         if (focusIdRef.current === book.id) {
@@ -765,7 +791,8 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
         st.y.v = drag.vy * 60
         st.rz.v += drag.vx * 18
         if (Math.hypot(drag.vx, drag.vy) > 4) {
-          const msg = THROW_TOASTS[Math.floor(Math.random() * THROW_TOASTS.length)]
+          const list = THROW_TOASTS[lang]
+          const msg = list[Math.floor(Math.random() * list.length)]
           showToast(msg)
         }
       }
@@ -794,8 +821,8 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
     stageRef.current?.setPointerCapture(e.pointerId)
   }
 
-  const miniBook = FOLIO_BOOKS[miniIndex]
-  const savedBooks = FOLIO_BOOKS.filter((b) => savedIds.includes(b.id))
+  const miniBook = books[miniIndex % books.length]
+  const savedBooks = books.filter((b) => savedIds.includes(b.id))
 
   return (
     <div className="app-shell relative w-screen h-screen overflow-hidden select-none">
@@ -813,7 +840,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
           setTooltip(null)
         }}
       >
-        {FOLIO_BOOKS.map((book, i) => (
+        {books.map((book, i) => (
           <div
             key={book.id}
             ref={(el) => {
@@ -845,7 +872,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
               <div className="folio-page1">
                 <div>
                   <span className="block font-mono uppercase tracking-[0.14em] text-[#86827a] text-[calc(var(--bw)*0.048)]">
-                    {book.category} · {book.year}
+                    {book.categoryLabel} · {book.year}
                   </span>
                   <h4 className="font-display font-bold leading-[1.05] tracking-tight mt-1 text-[calc(var(--bw)*0.11)]">
                     {book.title}
@@ -911,14 +938,17 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
         {/* Top Left: Counter + Live Commit Telemetry */}
         <div className="hidden md:flex flex-col items-start gap-1.5 pointer-events-auto">
           <p className="text-xs font-medium text-[#6b675f]">
-            <span className="font-semibold text-[#141414]">12 volumes</span> · Pham Huu Canh
+            <span className="font-semibold text-[#141414]">
+              {isVi ? '12 tập hồ sơ' : '12 volumes'}
+            </span>{' '}
+            · {PROFILE_DATA.fullName[lang]}
           </p>
           {latestCommit && (
             <button
               type="button"
               onClick={() => setCommitsOpen(true)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#fbfaf6]/85 backdrop-blur-md border border-black/10 hover:border-black/25 text-[10px] font-mono text-[#524f49] transition-colors cursor-pointer"
-              title="View recent deployments & commits"
+              title={isVi ? 'Xem lịch sử commit gần đây' : 'View recent deployments & commits'}
             >
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
               <GitCommitHorizontal size={11} />
@@ -973,9 +1003,9 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                     openBook(searchResults[searchIdx].id)
                   }
                 }}
-                placeholder="Search projects, skills, bio..."
+                placeholder={isVi ? 'Tìm dự án, kỹ năng, thông tin...' : 'Search projects, skills, bio...'}
                 className="flex-1 bg-transparent outline-none text-xs text-[#141414] placeholder-[#86827a]"
-                aria-label="Search portfolio volumes"
+                aria-label={isVi ? 'Tìm kiếm hồ sơ' : 'Search portfolio volumes'}
               />
               {query ? (
                 <button
@@ -1004,7 +1034,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                 >
                   {searchResults.length === 0 ? (
                     <p className="px-3 py-4 text-center text-xs text-[#86827a]">
-                      No volumes match &ldquo;{query}&rdquo;
+                      {isVi ? `Không có kết quả cho “${query}”` : `No volumes match “${query}”`}
                     </p>
                   ) : (
                     searchResults.map((book, idx) => (
@@ -1027,7 +1057,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                             {highlightMatch(book.title, query)}
                           </p>
                           <p className="text-[11px] text-[#6b675f] truncate">
-                            {highlightMatch(book.author, query)} · {highlightMatch(book.category, query)}
+                            {highlightMatch(book.author, query)} · {highlightMatch(book.categoryLabel, query)}
                           </p>
                         </div>
                       </button>
@@ -1039,17 +1069,43 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
           </div>
         </div>
 
-        {/* Top Right: Buy Me a Coffee (KEPT!) + My Shelf */}
-        <div className="flex items-center gap-2 pointer-events-auto relative">
+        {/* Top Right: EN | VI Toggle + Buy Me a Coffee (KEPT!) + My Shelf */}
+        <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto relative">
+          {/* Language Switch */}
+          <div
+            className="inline-flex items-center p-0.5 rounded-full bg-[#fbfaf6]/92 border border-black/12 shadow-[0_4px_14px_rgba(20,20,20,0.06)] h-9"
+            role="group"
+            aria-label="Language switcher"
+          >
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              className={`px-2.5 h-full rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+                lang === 'en' ? 'bg-[#141414] text-[#f4f1ea]' : 'text-[#6b675f] hover:text-[#141414]'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('vi')}
+              className={`px-2.5 h-full rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+                lang === 'vi' ? 'bg-[#141414] text-[#f4f1ea]' : 'text-[#6b675f] hover:text-[#141414]'
+              }`}
+            >
+              VI
+            </button>
+          </div>
+
           <button
             type="button"
             onClick={onOpenSupport}
             className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 h-9 rounded-full bg-amber-100/95 hover:bg-amber-200 text-amber-950 border border-amber-300/80 text-xs font-semibold shadow-[0_4px_14px_rgba(20,20,20,0.06)] transition-all hover:scale-[1.03] cursor-pointer"
-            title="Buy me a coffee (VietQR)"
+            title={isVi ? 'Mời tôi ly cà phê (VietQR)' : 'Buy me a coffee (VietQR)'}
             aria-label="Buy me a coffee"
           >
             <Coffee size={14} className="text-amber-700" />
-            <span className="hidden sm:inline">Buy Me a Coffee</span>
+            <span className="hidden sm:inline">{isVi ? 'Mời cà phê' : 'Buy Me a Coffee'}</span>
           </button>
 
           <button
@@ -1061,7 +1117,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
             }`}
           >
             <BookOpen size={14} />
-            <span className="hidden sm:inline">My Shelf</span>
+            <span className="hidden sm:inline">{isVi ? 'Kệ của tôi' : 'My Shelf'}</span>
             <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[#141414] text-[#f4f1ea] font-mono text-[10px]">
               {savedIds.length}
             </span>
@@ -1078,7 +1134,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
               >
                 <div className="flex items-center justify-between mb-2.5 px-1">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#6b675f] font-semibold">
-                    Saved Volumes ({savedBooks.length})
+                    {isVi ? `Đã lưu (${savedBooks.length})` : `Saved Volumes (${savedBooks.length})`}
                   </span>
                   <button
                     type="button"
@@ -1092,7 +1148,9 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
                 {savedBooks.length === 0 ? (
                   <p className="text-xs text-[#86827a] py-4 px-2 text-center">
-                    Click any volume and press &ldquo;Add to shelf&rdquo; to bookmark it here.
+                    {isVi
+                      ? 'Mở bất kỳ cuốn nào và bấm “Lưu vào kệ” để đánh dấu.'
+                      : 'Click any volume and press “Add to shelf” to bookmark it here.'}
                   </p>
                 ) : (
                   <div className="grid grid-cols-3 gap-2">
@@ -1132,15 +1190,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
       >
         <h1 className="font-display font-medium text-[#141414] text-[clamp(38px,5.6vw,88px)] leading-[1.02] tracking-[-0.045em]">
           <span className="folio-line-mask">
-            <span className="block folio-rise">One Shelf for</span>
+            <span className="block folio-rise">{isVi ? 'Một Kệ Sách cho' : 'One Shelf for'}</span>
           </span>
           <span className="folio-line-mask">
             <span className="block folio-rise-delay">
-              Every{' '}
+              {isVi ? 'Mọi' : 'Every'}{' '}
               <span
                 className="folio-mini-wrap pointer-events-auto"
                 onClick={shuffleRing}
-                title="Click to shuffle the orbit"
+                title={isVi ? 'Click để xáo trộn vòng quay' : 'Click to shuffle the orbit'}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
@@ -1154,13 +1212,21 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                   <BookCoverArt book={miniBook} compact />
                 </span>
               </span>{' '}
-              Curious Mind.
+              {isVi ? 'Tâm Trí Tò Mò.' : 'Curious Mind.'}
             </span>
           </span>
         </h1>
 
         <p className="mt-4 text-sm sm:text-base text-[#6b675f] max-w-md leading-relaxed">
-          Full-stack engineering portfolio of <span className="font-medium text-[#141414]">Pham Huu Canh</span> — Java, Spring Boot, React &amp; Microservices.
+          {isVi ? (
+            <>
+              Hồ sơ kỹ sư full-stack của <span className="font-medium text-[#141414]">Phạm Hữu Cảnh</span> — Java, Spring Boot, React &amp; Microservices.
+            </>
+          ) : (
+            <>
+              Full-stack engineering portfolio of <span className="font-medium text-[#141414]">Pham Huu Canh</span> — Java, Spring Boot, React &amp; Microservices.
+            </>
+          )}
         </p>
 
         {/* Primary CTA */}
@@ -1170,7 +1236,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
             onClick={() => toggleLayout()}
             className="group inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#141414] hover:bg-[#2a2a2a] text-[#f4f1ea] text-sm font-semibold shadow-[0_8px_24px_rgba(20,20,20,0.18)] transition-all cursor-pointer"
           >
-            <span>{layout === 'orbit' ? 'View Collections' : 'Back to Orbit'}</span>
+            <span>
+              {layout === 'orbit'
+                ? isVi
+                  ? 'Xem Bộ Sưu Tập'
+                  : 'View Collections'
+                : isVi
+                  ? 'Về Quỹ Đạo'
+                  : 'Back to Orbit'}
+            </span>
             <ArrowRight
               size={15}
               className="transition-transform duration-300 group-hover:-rotate-45"
@@ -1193,7 +1267,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                     : 'bg-[#fbfaf6]/82 text-[#524f49] border-black/10 hover:border-black/30 hover:text-[#141414]'
                 }`}
               >
-                {cat}{' '}
+                {CATEGORY_LABELS[lang][cat]}{' '}
                 <span className={`font-mono text-[10px] ${active ? 'opacity-70' : 'text-[#86827a]'}`}>
                   {categoryCounts[cat]}
                 </span>
@@ -1231,15 +1305,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={onOpenCvBuilder}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#fbfaf6]/85 hover:bg-white border border-black/10 text-[11px] font-mono text-[#524f49] hover:text-[#141414] transition-colors cursor-pointer"
-            title="Print / Save A4 Resume"
+            title={isVi ? 'Mở CV Builder & In 1 trang A4' : 'Open CV Builder & Print 1-Page A4'}
           >
             <Printer size={12} />
-            <span>Resume</span>
+            <span>{isVi ? 'In CV' : 'Resume'}</span>
           </button>
           <span className="text-[11px] text-[#86827a] ml-1">
-            Drag to throw · Scroll to spin · Click to open
+            {isVi ? 'Kéo để ném · Cuộn để xoay · Bấm để mở' : 'Drag to throw · Scroll to spin · Click to open'}
           </span>
         </div>
 
@@ -1253,7 +1327,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
             }`}
           >
             <Orbit size={13} />
-            <span>Orbit</span>
+            <span>{isVi ? 'Quỹ đạo' : 'Orbit'}</span>
           </button>
           <button
             type="button"
@@ -1263,7 +1337,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
             }`}
           >
             <Grid3X3 size={13} />
-            <span>Grid</span>
+            <span>{isVi ? 'Lưới' : 'Grid'}</span>
           </button>
         </div>
       </footer>
@@ -1309,7 +1383,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
               className="fixed z-40 bottom-16 left-4 right-4 max-h-[48vh] overflow-y-auto md:overflow-visible md:max-h-none md:bottom-auto md:right-8 md:left-[56%] md:top-1/2 md:-translate-y-1/2 max-w-lg rounded-2xl bg-[#f4f1ea]/92 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border border-black/10 md:border-none p-5 md:p-0 shadow-2xl md:shadow-none"
             >
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6b675f] mb-1.5">
-                {focusedBook.category} · {focusedBook.year} · {focusedBook.edition}
+                {focusedBook.categoryLabel} · {focusedBook.year} · {focusedBook.edition}
               </p>
 
               <h2 className="font-display font-semibold text-[clamp(30px,4vw,58px)] leading-[0.98] tracking-[-0.04em] text-[#141414]">
@@ -1317,7 +1391,7 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
               </h2>
 
               <p className="mt-1.5 text-sm text-[#6b675f]">
-                by <span className="font-medium text-[#141414]">{focusedBook.author}</span>
+                {isVi ? 'bởi' : 'by'} <span className="font-medium text-[#141414]">{focusedBook.author}</span>
               </p>
 
               {/* Hairline Meta Row */}
@@ -1357,7 +1431,13 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                   onClick={() => setSampleOpen((o) => !o)}
                   className="h-10 px-4 rounded-full bg-[#141414] hover:bg-[#2a2a2a] text-[#f4f1ea] text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  {sampleOpen ? 'Close cover' : 'Read sample'}
+                  {sampleOpen
+                    ? isVi
+                      ? 'Đóng bìa'
+                      : 'Close cover'
+                    : isVi
+                      ? 'Đọc trang đầu'
+                      : 'Read sample'}
                 </button>
 
                 <button
@@ -1372,10 +1452,10 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                   {savedIds.includes(focusedBook.id) ? (
                     <>
                       <Check size={13} />
-                      <span>On your shelf</span>
+                      <span>{isVi ? 'Đã lưu kệ' : 'On your shelf'}</span>
                     </>
                   ) : (
-                    <span>Add to shelf</span>
+                    <span>{isVi ? 'Lưu vào kệ' : 'Add to shelf'}</span>
                   )}
                 </button>
 
@@ -1412,12 +1492,23 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
 
                 {focusedBook.actionType === 'email' && (
                   <a
-                    href={`mailto:${CONTACT_DATA.email}`}
+                    href={`mailto:${PROFILE_DATA.email}`}
                     className="h-10 px-3.5 rounded-full bg-[#fbfaf6] border border-black/15 hover:border-black/40 text-xs font-semibold text-[#141414] inline-flex items-center gap-1.5"
                   >
                     <Mail size={13} />
                     <span>Mail</span>
                   </a>
+                )}
+
+                {focusedBook.actionType === 'resume' && (
+                  <button
+                    type="button"
+                    onClick={onOpenCvBuilder}
+                    className="h-10 px-3.5 rounded-full bg-[#fbfaf6] border border-black/15 hover:border-black/40 text-xs font-semibold text-[#141414] inline-flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Printer size={13} />
+                    <span>{isVi ? 'Mở CV Builder' : 'Open CV Builder'}</span>
+                  </button>
                 )}
 
                 {focusedBook.actionType === 'terminal' && (
@@ -1436,15 +1527,15 @@ export const FolioRoom: React.FC<FolioRoomProps> = ({
                       className="h-10 px-3.5 rounded-full bg-[#fbfaf6] border border-black/15 hover:border-black/40 text-xs font-semibold text-[#141414] inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Gamepad2 size={13} />
-                      <span>Play Game</span>
+                      <span>{isVi ? 'Chơi Game' : 'Play Game'}</span>
                     </button>
                     <button
                       type="button"
-                      onClick={() => window.print()}
+                      onClick={onOpenCvBuilder}
                       className="h-10 px-3.5 rounded-full bg-[#fbfaf6] border border-black/15 hover:border-black/40 text-xs font-semibold text-[#141414] inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Printer size={13} />
-                      <span>Print CV</span>
+                      <span>{isVi ? 'In CV (A4)' : 'CV Builder'}</span>
                     </button>
                   </>
                 )}

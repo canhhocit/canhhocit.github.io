@@ -7,7 +7,7 @@ interface BookCoverArtProps {
 }
 
 export const BookCoverArt: React.FC<BookCoverArtProps> = ({ book, compact = false }) => {
-  const { coverBg, coverInk, accentBg, title, author, category, year, coverStyle, index } = book
+  const { coverBg, coverInk, accentBg, title, author, categoryLabel, year, coverStyle, index } = book
   const volNum = String(index + 1).padStart(2, '0')
 
   return (
@@ -167,7 +167,7 @@ export const BookCoverArt: React.FC<BookCoverArtProps> = ({ book, compact = fals
       {!compact && (
         <div className="relative z-10 flex items-center justify-between text-[0.58em] font-mono font-semibold uppercase tracking-[0.14em] opacity-80">
           <span>{volNum}</span>
-          <span>{category}</span>
+          <span>{categoryLabel}</span>
         </div>
       )}
 
